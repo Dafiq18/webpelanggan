@@ -60,7 +60,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(800px 420px at 85% -8%
 .tl small{display:block;font-weight:500;color:var(--mut)}
 .item{display:flex;justify-content:space-between;gap:10px;color:#dcd6f2;font-size:13px;padding:5px 0;border-bottom:1px dashed var(--line)}
 .item:last-of-type{border-bottom:0}
-.sub{color:var(--mut);font-size:12px;margin-top:8px}
+.kirim-box{margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.25)}.kirim-box h4{margin:0 0 6px;font-size:13px;color:var(--ac2)}.kirim-box .r{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:3px 0;color:#dcd6f2}.kirim-box .r b{color:var(--tx)}.kirim-box .tt{border-top:1px dashed var(--line);margin-top:6px;padding-top:8px}.kirim-box .tot{display:flex;justify-content:space-between;border-top:1px dashed var(--line);margin-top:6px;padding-top:8px;font-weight:800}.kirim-box .tunggu{font-size:13px;color:var(--kn)}.sub{color:var(--mut);font-size:12px;margin-top:8px}
 .msg{padding:12px 14px;border-radius:12px;background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.35);color:#fecdd3;margin-top:10px;font-size:14px}
 .aksi{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .aksi a,.aksi button{flex:1 1 auto;text-align:center;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--tx);text-decoration:none;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
@@ -81,6 +81,40 @@ input{flex:1;min-width:0;background:var(--bg);color:var(--tx);border:1px solid v
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .skel{height:150px;border-radius:20px;margin-top:12px;background:linear-gradient(100deg,var(--panel) 30%,var(--panel2) 50%,var(--panel) 70%);background-size:200% 100%;animation:sk 1.2s linear infinite}
 @keyframes sk{to{background-position:-200% 0}}
+.pos-box{margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.25)}.pos-box h4{margin:0 0 8px;font-size:13px;color:var(--ac2)}
+.pos{list-style:none;margin:0;padding:0}.pos li{position:relative;padding:0 0 12px 22px;color:var(--mut);font-size:13px}.pos li::before{content:"";position:absolute;left:4px;top:12px;bottom:-2px;width:2px;background:var(--line)}.pos li:last-child{padding-bottom:0}.pos li:last-child::before{display:none}
+.pos li::after{content:"";position:absolute;left:0;top:4px;width:10px;height:10px;border-radius:50%;background:var(--line)}.pos li.now::after{background:#ee4d2d;box-shadow:0 0 0 4px rgba(238,77,45,.2)}
+.pos li b{display:block;color:var(--tx);font-size:14px}.pos li small{display:block;font-size:12px;color:var(--mut)}
+/* ===== LACAK-TERANG: Pesanan Saya ala aplikasi belanja (putih + oranye) ===== */
+:root{--bg:#f5f5f5;--panel:#fff;--panel2:#fff;--line:#e8e8e8;--tx:#222;--mut:#757575;--ac:#ee4d2d;--ac2:#ee4d2d;--ok:#26aa99;--bad:#e53935;--kn:#f5a100;--bl:#2f80ed;--vi:#7c5cd6}
+body{background:#f5f5f5!important;color:#222!important}
+.top{background:linear-gradient(180deg,#f53d2d,#ff6a3a)!important;box-shadow:0 2px 6px rgba(0,0,0,.18)!important}
+.tabs{background:linear-gradient(#f5f5f5 70%,transparent)!important}
+.tab{background:#fff!important;color:#555!important;border:1px solid #e3e3e3!important;box-shadow:none!important}
+.tab em{background:#f0f0f0!important;color:#555!important}
+.tab.on{background:#ee4d2d!important;color:#fff!important;border-color:#ee4d2d!important}
+.tab.on em{background:rgba(255,255,255,.3)!important;color:#fff!important}
+.ord{background:#fff!important;border:0!important;border-radius:8px!important;box-shadow:0 1px 3px rgba(0,0,0,.1)!important}
+.salin{background:#f3f3f3!important;color:#666!important}
+.sb small{color:#555!important}
+.pg div{color:#9e9e9e!important}
+.ord *{border-color:#eee}
+.ord input,.ord textarea,.ord select{background:#fff!important;color:#222!important;border:1px solid #d6d6d6!important}
+.ord table,.ord td,.ord th{color:#333}
+.kirim-box{background:#fff8f5!important;border-color:#ffd9cf!important;color:#333!important}
+.kirim-box *{color:inherit}
+.pg span,.tl li i{background:#f3f3f3!important}
+.pg div.ok{color:#26aa99!important}
+.ring{color:#444!important}
+.item,.kirim-box .r{color:#444!important}
+.msg{background:#fff1f0!important;border-color:#ffccc7!important;color:#c62828!important}
+.msg a{color:#ee4d2d!important}
+.tl li.lalu{color:#333!important}.tl li.on{color:#222!important}
+.tl li.lalu i{background:#e6f7f4!important}.tl li.on i{background:#ee4d2d!important}
+.toast{background:#333!important;color:#fff!important}
+.sb b{filter:none}
+#nomorCari,.cari input,input{background:#f7f7f7!important;color:#222!important;border:1px solid #ddd!important}
+.cari,.lain{background:#fff!important;color:#333!important}
 </style>
 </head>
 <body>
@@ -139,7 +173,7 @@ var VERSI_SDK="10.12.2";
       if(!d.exists) return {s:"hilang"};
       var x=d.data()||{}, s=String(x.status||"").toLowerCase();
       if(!NAMA[s]) return {s:"galat",pesan:"Status pesanan belum valid. Hubungi admin."};
-      return {s:s,t:x.diperbarui&&x.diperbarui.toDate?x.diperbarui.toDate():null};
+      return {s:s,t:x.diperbarui&&x.diperbarui.toDate?x.diperbarui.toDate():null,ongkir:(typeof x.ongkir==="number"&&x.ongkir>=0)?x.ongkir:null,kurir:String(x.kurir||"").slice(0,40),resi:String(x.resi||"").slice(0,40),riwayat:(Array.isArray(x.riwayat)?x.riwayat:[]).filter(function(r){return r&&typeof r.teks==="string"&&typeof r.t==="number";}).map(function(r){return {t:r.t,teks:r.teks.slice(0,120)};}).sort(function(a,b){return b.t-a.t;}).slice(0,30)};
     }).catch(function(e){ return {s:(e&&e.code==="permission-denied")?"hilang":"galat",pesan:e&&e.message}; });
   }
   function tglPendek(t){ return t.toLocaleString("id-ID",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}); }
@@ -172,6 +206,19 @@ var VERSI_SDK="10.12.2";
     else if(s!=="muat") det=garis(s,st.t);
     var rinci=its.length?its.map(function(i){return '<div class="item"><span>'+esc(i.nama)+' <small>'+esc(i.jenis)+' '+esc(i.ukuran)+'</small></span><span>×'+esc(i.qty)+'</span></div>';}).join(""):"";
     var lihat=baca(KUNCI_LIHAT), baruTitik=(s!=="muat"&&s!=="hilang"&&s!=="galat"&&lihat[p.nomor]&&lihat[p.nomor]!==s)?'<span class="baru-titik">STATUS BARU</span>':'';
+    var kirimBox='';
+    if(st&&(s==="baru"||s==="proses"||s==="kirim"||s==="selesai")){
+      if(st.ongkir===null||st.ongkir===undefined) kirimBox='<div class="kirim-box"><h4>🚚 Pengiriman</h4><div class="tunggu">⏳ Ongkir menunggu konfirmasi admin lewat WhatsApp.</div></div>';
+      else {
+        kirimBox='<div class="kirim-box"><h4>🚚 Pengiriman</h4>'+(st.kurir?'<div class="r"><span>Cara kirim</span><b>'+esc(st.kurir)+'</b></div>':'')+
+          '<div class="r"><span>Ongkir</span><b>'+(st.ongkir===0?'Gratis / tanpa ongkir':rp(st.ongkir))+'</b></div>'+
+          (st.resi?'<div class="r"><span>Nomor resi</span><b>'+esc(st.resi)+' <button class="salin" data-salin="'+esc(st.resi)+'">Salin</button></b></div>':'')+
+          (p.total?'<div class="tot"><span>Total bayar</span><span>'+rp((Number(p.total)||0)+st.ongkir)+'</span></div>':'')+'</div>';
+      }
+    }
+    if(st&&st.riwayat&&st.riwayat.length&&(s==="kirim"||s==="selesai"||s==="proses"||s==="baru")){
+      kirimBox+='<div class="pos-box"><h4>📍 Perjalanan paket</h4><ul class="pos">'+st.riwayat.map(function(r,i){ var d=new Date(r.t); return '<li'+(i===0?' class="now"':'')+'><b>'+esc(r.teks)+'</b><small>'+esc(d.toLocaleDateString("id-ID",{day:"numeric",month:"short",timeZone:"Asia/Jakarta"})+", pukul "+d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Asia/Jakarta"}).replace(".",":"))+' WIB</small></li>'; }).join("")+'</ul></div>';
+    }
     var tombol='<a class="wa" target="_blank" rel="noopener" href="'+esc(wa(p.nomor))+'">💬 Tanya admin</a>';
     if(s==="selesai") tombol='<a class="ul" href="beri-ulasan.html">⭐ Beri ulasan</a>'+tombol;
     tombol+='<button class="hps" data-hapus="'+esc(p.nomor)+'" title="Hapus dari daftar">🗑️</button>';
@@ -181,7 +228,7 @@ var VERSI_SDK="10.12.2";
       ((s==="baru"||s==="proses"||s==="kirim"||s==="selesai")?progres(s):'')+
       '<div class="ring">'+ringkas+'</div>'+
       '<div class="bw" data-buka="'+esc(p.nomor)+'"><b>'+(p.total?rp(p.total):'&nbsp;')+'</b><span>'+(terbuka[p.nomor]?'Tutup ▲':'Lihat rincian ▼')+'</span></div>'+
-      '<div class="det">'+rinci+(rinci?'<div class="sub">Total sudah termasuk potongan, voucher, dan botol.</div>':'')+det+'<div class="aksi">'+tombol+'</div></div></div>';
+      '<div class="det">'+rinci+(rinci?'<div class="sub">Total sudah termasuk potongan, voucher, dan botol.</div>':'')+kirimBox+det+'<div class="aksi">'+tombol+'</div></div></div>';
   }
   function gambarTab(a){
     var n={semua:a.length,proses:0,kirim:0,selesai:0,batal:0};
