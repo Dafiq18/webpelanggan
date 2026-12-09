@@ -6407,6 +6407,7 @@ body{background-color:#0d0b17!important;background-image:radial-gradient(900px 5
 
     function cardMatchesCategory(card, category){
       if(category === "all") return true;
+      var kt = card.getAttribute("data-kat"); if(kt) return (" " + kt + " ").indexOf(" " + category + " ") !== -1;
       var text = normalize(
         (card.getAttribute("data-search") || "") + " " +
         (card.querySelector(".desc") ? card.querySelector(".desc").textContent : "") + " " +
@@ -10641,4 +10642,31 @@ body::after{
   }catch(e){}
 })();
 </script>
-<!-- ===== AKHIR KODE BOTOL-GAMBAR ===== --></body></html>
+<!-- ===== AKHIR KODE BOTOL-GAMBAR ===== --><!-- ===== KODE KATEGORI-MANUAL: kategori parfum diatur dari Kelola Produk (produk.html). Parfum tanpa pilihan tetap pakai kategori otomatis ===== -->
+<script>
+(function(){
+  try{
+    var KAT=null;
+    function terapkan(){
+      if(!KAT) return false;
+      var ada=false;
+      document.querySelectorAll("#productList .card").forEach(function(c){
+        var d=c.querySelector(".detail-data"); if(!d||!d.dataset.code) return;
+        var k=KAT[d.dataset.code], skrg=c.getAttribute("data-kat")||"", baru=(Array.isArray(k)&&k.length)?k.join(" "):"";
+        if(skrg!==baru){ if(baru) c.setAttribute("data-kat",baru); else c.removeAttribute("data-kat"); ada=true; }
+      });
+      return ada;
+    }
+    function segar(){ var i=document.querySelector(".search input, #search, input[type=search]"); if(i) i.dispatchEvent(new Event("input",{bubbles:true})); }
+    fetch("produk.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+      if(!d) return; KAT={};
+      var u=d.ubah||{}; Object.keys(u).forEach(function(k){ if(u[k]&&Array.isArray(u[k].kategori)) KAT[k]=u[k].kategori; });
+      (Array.isArray(d.baru)?d.baru:[]).forEach(function(p){ if(p&&p.kode&&Array.isArray(p.kategori)) KAT[p.kode]=p.kategori; });
+      var n=0; (function ulang(){ if(terapkan()) segar(); if(++n<8) setTimeout(ulang,700); })();
+      var pl=document.getElementById("productList");
+      if(pl&&window.MutationObserver) new MutationObserver(function(){ if(terapkan()) segar(); }).observe(pl,{childList:true});
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
+<!-- ===== AKHIR KODE KATEGORI-MANUAL ===== --></body></html>
