@@ -50,6 +50,7 @@ a{color:inherit}
 .note{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;color:var(--mut);font-size:12px;margin-bottom:12px}
 textarea.out{width:100%;height:200px;font:12px ui-monospace,monospace}
 @media(max-width:520px){.row{grid-template-columns:44px 1fr}.row .ac{grid-column:1/-1}}
+.katbox{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.katbox label{display:flex;align-items:center;gap:6px;padding:8px 9px;border:1px solid var(--line);border-radius:10px;background:var(--panel2,transparent);color:var(--tx);font-size:12.5px;font-weight:700;cursor:pointer}.katbox input{width:auto}.katbox label:has(input:checked){border-color:#ee4d2d;background:rgba(238,77,45,.14)}.katjudul{color:var(--mut);font-size:12px;font-weight:700;margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -58,6 +59,7 @@ textarea.out{width:100%;height:200px;font:12px ui-monospace,monospace}
   <a class="btn" href="admin.html">← Admin</a>
   <a class="btn" href="index.html" target="_blank">Lihat toko ↗</a>
   <button class="btn" id="bBulk">⚡ Ubah harga massal</button>
+  <button class="btn" id="bKat">🏷️ Atur kategori massal</button>
   <button class="btn" id="bBaru">＋ Produk baru</button>
   <button class="btn p" id="bTerbit">🚀 Terbitkan (<span id="nUbah">0</span>)</button>
 </div>
@@ -87,6 +89,7 @@ textarea.out{width:100%;height:200px;font:12px ui-monospace,monospace}
       <label>Lencana<select id="eLencana"><option value="">(tanpa)</option><option>TERLARIS</option><option>BARU</option><option>PROMO</option><option>LIMITED</option></select></label>
       <label class="sw" style="align-self:end"><input type="checkbox" id="eHabis"> Stok habis</label>
     </div>
+    <div><div class="katjudul">Kategori aroma (di toko muncul di tombol Segar, Buah, Bunga, dll). Kosong = otomatis.</div><div class="katbox" id="eKat"></div></div>
   </div>
   <div class="acts"><button class="btn d" id="eHapus">🗑 Hapus</button><button class="btn" id="eReset">↺ Kembalikan asli</button><button class="btn" data-tutup>Batal</button><button class="btn p" id="eSimpan">Simpan</button></div>
 </div></div>
@@ -100,6 +103,7 @@ textarea.out{width:100%;height:200px;font:12px ui-monospace,monospace}
     <label>Link gambar<input id="nGambar" placeholder="https://..."></label>
     <label>Aroma (pisahkan koma)<input id="nAroma" placeholder="Segar, Manis, Woody"></label>
     <label>Deskripsi<textarea id="nDesk" rows="2"></textarea></label>
+    <div><div class="katjudul">Kategori aroma (kosong = otomatis)</div><div class="katbox" id="nKat"></div></div>
     <div style="overflow:auto"><table class="pt"><thead><tr><th></th><th>30 ML</th><th>50 ML</th><th>100 ML</th></tr></thead><tbody id="nPrice"></tbody></table></div>
   </div>
   <div class="acts"><button class="btn" data-tutup>Batal</button><button class="btn p" id="nSimpan">Tambah</button></div>
@@ -120,6 +124,19 @@ textarea.out{width:100%;height:200px;font:12px ui-monospace,monospace}
     <div class="note" id="bPrev" style="margin:0"></div>
   </div>
   <div class="acts"><button class="btn" data-tutup>Batal</button><button class="btn p" id="bTerap">Terapkan</button></div>
+</div></div>
+
+<!-- Kategori massal -->
+<div class="modal" id="mKat"><div class="box">
+  <h2>🏷️ Atur kategori massal</h2>
+  <div class="f">
+    <div><div class="katjudul">Pilih kategori (boleh lebih dari satu)</div><div class="katbox" id="kKat"></div></div>
+    <label class="sw"><input type="radio" name="kCara" value="set" checked> Pasang kategori ini</label>
+    <label class="sw"><input type="radio" name="kCara" value="hapus"> Hapus pilihan manual (kembali otomatis)</label>
+    <label class="sw"><input type="checkbox" id="kFilter" checked> Hanya produk yang sedang tampil (hasil pencarian/filter di bawah)</label>
+    <div class="note" id="kPrev" style="margin:0"></div>
+  </div>
+  <div class="acts"><button class="btn" data-tutup>Batal</button><button class="btn p" id="kTerap">Terapkan</button></div>
 </div></div>
 
 <!-- Terbit -->
@@ -150,6 +167,10 @@ textarea.out{width:100%;height:200px;font:12px ui-monospace,monospace}
 
   var dasar=[], petaDasar={}, draft={ubah:{},hapus:[],baru:[]}, publikJson=null;
   var filter="semua", hal=0, editKode=null;
+  var KAT=[["fresh","💧 Segar"],["fruity","🍓 Buah"],["floral","🌸 Bunga"],["sweet","🍰 Manis"],["bold","🪵 Woody"],["luxury","💎 Mewah"]];
+  function katNama(k){ var n=k; KAT.forEach(function(x){ if(x[0]===k) n=x[1]; }); return n; }
+  function isiKat(id,pilih){ $(id).innerHTML=KAT.map(function(x){ return '<label><input type="checkbox" value="'+x[0]+'"'+((pilih||[]).indexOf(x[0])>=0?' checked':'')+'> '+x[1]+'</label>'; }).join(""); }
+  function bacaKat(id){ return [].map.call($(id).querySelectorAll("input:checked"),function(i){return i.value;}); }
 
   function angka(t){return parseInt(String(t).replace(/\D/g,""),10)||0;}
   function parseKatalog(html){
@@ -172,12 +193,12 @@ textarea.out{width:100%;height:200px;font:12px ui-monospace,monospace}
       var e=salin(b), u=draft.ubah[kode]||{};
       if(u.harga) JENIS.forEach(function(j){ if(u.harga[j]) e.harga[j]=u.harga[j].slice(); });
       ["nama","brand","gambar"].forEach(function(k){ if(u[k]) e[k]=u[k]; });
-      e.habis=!!u.habis; e.lencana=u.lencana||""; e.baru=false; e.dihapus=draft.hapus.indexOf(kode)>=0; e.diubah=!!draft.ubah[kode];
+      e.habis=!!u.habis; e.lencana=u.lencana||""; e.kategori=Array.isArray(u.kategori)?u.kategori.slice():[]; e.baru=false; e.dihapus=draft.hapus.indexOf(kode)>=0; e.diubah=!!draft.ubah[kode];
       return e;
     }
     var n=null; draft.baru.forEach(function(p){ if(p.kode===kode) n=p; });
     if(!n) return null;
-    var e=salin(n); e.baru=true; e.dihapus=false; e.diubah=false; e.habis=!!n.habis; e.lencana=n.lencana||""; return e;
+    var e=salin(n); e.baru=true; e.dihapus=false; e.diubah=false; e.habis=!!n.habis; e.lencana=n.lencana||""; e.kategori=Array.isArray(n.kategori)?n.kategori.slice():[]; return e;
   }
   function semuaKode(){ return draft.baru.map(function(p){return p.kode;}).concat(dasar.map(function(p){return p.kode;})); }
   function simpanDraft(){ lsSet("aromaProdukDraft",draft); }
@@ -203,7 +224,7 @@ textarea.out{width:100%;height:200px;font:12px ui-monospace,monospace}
     var maks=Math.max(0,Math.ceil(list.length/PER)-1); if(hal>maks) hal=maks;
     var irisan=list.slice(hal*PER,hal*PER+PER);
     $("list").innerHTML=irisan.map(function(e){
-      var tg=(e.baru?'<span class="tag n">BARU</span>':'')+(e.diubah?'<span class="tag u">DIUBAH</span>':'')+(e.dihapus?'<span class="tag h">DIHAPUS</span>':'')+(e.habis?'<span class="tag h">HABIS</span>':'')+(e.lencana?'<span class="tag l">'+esc(e.lencana)+'</span>':'');
+      var tg=(e.baru?'<span class="tag n">BARU</span>':'')+(e.diubah?'<span class="tag u">DIUBAH</span>':'')+(e.dihapus?'<span class="tag h">DIHAPUS</span>':'')+(e.habis?'<span class="tag h">HABIS</span>':'')+(e.kategori&&e.kategori.length?'<span class="tag n">'+e.kategori.map(katNama).join(' ')+'</span>':'')+(e.lencana?'<span class="tag l">'+esc(e.lencana)+'</span>':'');
       return '<div class="row'+(e.dihapus?' gone':'')+'"><img src="'+esc(e.gambar)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">'+
         '<div><h3>'+esc(e.nama)+tg+'</h3><small>'+esc(e.kode)+' • '+esc(e.brand)+'</small>'+
         '<div class="hg">EDP '+e.harga.EDP.map(rp).join(' / ')+'</div></div>'+
@@ -232,7 +253,7 @@ textarea.out{width:100%;height:200px;font:12px ui-monospace,monospace}
     var e=efektif(kode); if(!e) return; editKode=kode;
     $("eJudul").textContent=(e.baru?"Ubah produk baru":"Ubah produk");
     $("eKode").value=e.kode; $("eNama").value=e.nama; $("eBrand").value=e.brand; $("eGambar").value=e.gambar;
-    isiHarga($("ePrice"),e.harga,"e"); $("eLencana").value=e.lencana||""; $("eHabis").checked=!!e.habis;
+    isiHarga($("ePrice"),e.harga,"e"); $("eLencana").value=e.lencana||""; $("eHabis").checked=!!e.habis; isiKat("eKat",e.kategori);
     $("eReset").style.display=e.baru?"none":"";
     buka("mEdit");
   }
@@ -241,13 +262,14 @@ textarea.out{width:100%;height:200px;font:12px ui-monospace,monospace}
     if(!nama){toast("Nama tidak boleh kosong.");return;}
     var b=petaDasar[kode];
     if(!b){
-      draft.baru.forEach(function(p){ if(p.kode===kode){ p.nama=nama;p.brand=brand;p.gambar=gbr;p.harga=h;p.habis=$("eHabis").checked;p.lencana=$("eLencana").value; } });
+      draft.baru.forEach(function(p){ if(p.kode===kode){ p.nama=nama;p.brand=brand;p.gambar=gbr;p.harga=h;p.habis=$("eHabis").checked;p.lencana=$("eLencana").value;p.kategori=bacaKat("eKat"); } });
     }else{
       var u={}, beda=false;
       JENIS.forEach(function(j){ for(var i=0;i<3;i++) if(h[j][i]!==b.harga[j][i]) beda=true; });
       if(beda) u.harga=h;
       if(nama!==b.nama) u.nama=nama; if(brand!==b.brand) u.brand=brand; if(gbr!==b.gambar) u.gambar=gbr;
       if($("eHabis").checked) u.habis=true; if($("eLencana").value) u.lencana=$("eLencana").value;
+      var kt=bacaKat("eKat"); if(kt.length) u.kategori=kt;
       if(Object.keys(u).length) draft.ubah[kode]=u; else delete draft.ubah[kode];
     }
     simpanDraft(); tutup(); tampil(); toast("Tersimpan ✔");
@@ -269,14 +291,14 @@ textarea.out{width:100%;height:200px;font:12px ui-monospace,monospace}
   $("prev").onclick=function(){hal--;tampil();window.scrollTo(0,0);}; $("next").onclick=function(){hal++;tampil();window.scrollTo(0,0);};
 
   /* --- produk baru --- */
-  $("bBaru").onclick=function(){ ["nKode","nNama","nBrand","nGambar","nAroma","nDesk"].forEach(function(i){$(i).value="";}); isiHarga($("nPrice"),null,"n"); buka("mBaru"); };
+  $("bBaru").onclick=function(){ ["nKode","nNama","nBrand","nGambar","nAroma","nDesk"].forEach(function(i){$(i).value="";}); isiHarga($("nPrice"),null,"n"); isiKat("nKat",[]); buka("mBaru"); };
   $("nSimpan").onclick=function(){
     var kode=$("nKode").value.trim().toUpperCase(), nama=$("nNama").value.trim();
     if(!kode||!nama){toast("Kode dan nama wajib diisi.");return;}
     if(semuaKode().indexOf(kode)>=0){toast("Kode "+kode+" sudah dipakai.");return;}
     var h=bacaHarga("n"), ada=false; JENIS.forEach(function(j){h[j].forEach(function(v){if(v>0)ada=true;});});
     if(!ada){toast("Isi minimal satu harga.");return;}
-    draft.baru.unshift({kode:kode,nama:nama,brand:$("nBrand").value.trim(),gender:$("nGender").value,aroma:$("nAroma").value.trim(),deskripsi:$("nDesk").value.trim(),gambar:$("nGambar").value.trim(),harga:h,habis:false,lencana:"BARU"});
+    draft.baru.unshift({kode:kode,nama:nama,brand:$("nBrand").value.trim(),gender:$("nGender").value,aroma:$("nAroma").value.trim(),deskripsi:$("nDesk").value.trim(),gambar:$("nGambar").value.trim(),harga:h,habis:false,lencana:"BARU",kategori:bacaKat("nKat")});
     simpanDraft(); tutup(); filter="semua"; tampil(); toast("Produk baru ditambahkan ✔");
   };
 
@@ -312,6 +334,32 @@ textarea.out{width:100%;height:200px;font:12px ui-monospace,monospace}
   ["bJenis","bUkuran","bCara","bNilai","bBulat","bFilter"].forEach(function(i){$(i).oninput=$(i).onchange=previewMassal;});
   $("bBulk").onclick=function(){buka("mBulk");previewMassal();};
   $("bTerap").onclick=function(){ var r=ubahMassal(true); simpanDraft(); tutup(); tampil(); toast(r.n+" produk diubah ✔"); };
+
+  /* --- kategori massal --- */
+  function targetKat(){
+    return $("kFilter").checked&&tampil.hasil?tampil.hasil.filter(function(e){return !e.dihapus;}).map(function(e){return e.kode;}):semuaKode().filter(function(k){var e=efektif(k);return e&&!e.dihapus;});
+  }
+  function previewKat(){
+    var n=targetKat().length, cara=document.querySelector('input[name=kCara]:checked').value, pil=bacaKat("kKat");
+    $("kPrev").innerHTML=cara==="hapus"?("Akan mengembalikan <b>"+n+"</b> produk ke kategori otomatis."):(pil.length?("Akan memasang <b>"+pil.map(katNama).join(" + ")+"</b> ke <b>"+n+"</b> produk."):"Pilih minimal satu kategori.");
+  }
+  $("bKat").onclick=function(){ isiKat("kKat",[]); buka("mKat"); previewKat(); };
+  $("mKat").addEventListener("change",previewKat);
+  $("kTerap").onclick=function(){
+    var cara=document.querySelector('input[name=kCara]:checked').value, pil=bacaKat("kKat"), kodes=targetKat();
+    if(cara==="set"&&!pil.length){ toast("Pilih minimal satu kategori."); return; }
+    if(!kodes.length){ toast("Tidak ada produk yang dipilih."); return; }
+    if(!$("kFilter").checked&&!confirm("Terapkan ke SEMUA "+kodes.length+" produk?")) return;
+    kodes.forEach(function(k){
+      var b=petaDasar[k];
+      if(!b){ draft.baru.forEach(function(p){ if(p.kode===k){ if(cara==="set") p.kategori=pil.slice(); else delete p.kategori; } }); }
+      else{
+        var u=draft.ubah[k]||{}; if(cara==="set") u.kategori=pil.slice(); else delete u.kategori;
+        if(Object.keys(u).length) draft.ubah[k]=u; else delete draft.ubah[k];
+      }
+    });
+    simpanDraft(); tutup(); tampil(); toast(kodes.length+" produk diatur ✔ (jangan lupa Terbitkan)");
+  };
 
   /* --- terbitkan --- */
   function hasilJson(){
