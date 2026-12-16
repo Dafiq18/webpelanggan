@@ -6770,7 +6770,7 @@ body{background-color:#0d0b17!important;background-image:radial-gradient(900px 5
       if(!name||!phone){showToast("Isi nama dan nomor WhatsApp dulu ya.");(name?customerPhone:customerName).focus();return;}
       var w=window.open("","_blank");
       if(!w){showToast("Pop-up diblokir. Izinkan pop-up lalu coba lagi.");return;}
-      var D={name:name,phone:phone,address:customerAddress.value.trim()||"-",discount:discount,wa:"62882005034977",mail:"kamu97834@gmail.com",
+      var D={name:name,phone:phone,address:customerAddress.value.trim()||"-",discount:discount,wa:"6288286697377",mail:"kamu97834@gmail.com",
         items:cart.map(function(i){return {code:i.code,name:i.name,type:i.type,size:i.size,price:i.price,qty:i.qty};})};
       w.document.open();w.document.write(checkoutPageHTML(D));w.document.close();
     }
@@ -7736,7 +7736,7 @@ async function askAI(){
       cart.forEach(pastikanBotol);
       var D={
         name:name, phone:phone, address:customerAddress.value.trim()||"-",
-        wa:"62882005034977", mail:"kamu97834@gmail.com",
+        wa:"6288286697377", mail:"kamu97834@gmail.com",
         cfg:cfgHitung(), promoTeks:PROMO.teks||"Promo",
         items:cart.map(function(i){ return {code:i.code,name:i.name,type:i.type,size:i.size,botol:i.botol||"",botolHarga:i.botolHarga||0,price:i.price,qty:i.qty}; })
       };
@@ -8132,7 +8132,7 @@ async function askAI(){
         var D={
           name:al.nama, phone:al.wa, address:al.alamat+(al.catatan?(" (Catatan: "+al.catatan+")"):""), email:a.email,
           kirimAlamatWA:KIRIM_ALAMAT_KE_WA,
-          wa:"62882005034977", mail:"kamu97834@gmail.com",
+          wa:"6288286697377", mail:"kamu97834@gmail.com",
           cfg:cfgHitung(), promoTeks:PROMO.teks||"Promo",
           items:cart.map(function(i){ return {code:i.code,name:i.name,type:i.type,size:i.size,botol:i.botol||"",botolHarga:i.botolHarga||0,price:i.price,qty:i.qty,img:gambarUntuk(i.code)}; })
         };
@@ -8414,7 +8414,7 @@ async function askAI(){
     (function(){
       /* ====== PENGATURAN — BOLEH KAMU UBAH ====== */
       var NAMA_TOKO    = "Aroma Semarang";
-      var NOMOR_WA     = "62882005034977";      /* tanpa 0 di depan, awali dengan 62 */
+      var NOMOR_WA     = "6288286697377";      /* tanpa 0 di depan, awali dengan 62 */
       var HALAMAN_ADMIN= "admin.html";          /* nama file panel admin */
       /* nama pendek untuk tombol kategori di atas (urutan tidak penting) */
       var KATEGORI = {
@@ -8791,7 +8791,7 @@ async function askAI(){
 
       /* ====== PENGATURAN — BOLEH KAMU UBAH ====== */
       var NAMA_TOKO       = "Aroma Semarang";
-      var NOMOR_WA        = "62882005034977";               /* tanpa 0 di depan, awali dengan 62 */
+      var NOMOR_WA        = "6288286697377";               /* tanpa 0 di depan, awali dengan 62 */
       var EMAIL_TOKO      = "kamu97834@gmail.com";
       var AWALAN_PESANAN  = "AS";                            /* huruf depan nomor pesanan */
       /* false = nomor WA dan alamat TIDAK tertulis jelas di pesan WhatsApp (dikirim sebagai "kode label"
@@ -9778,7 +9778,7 @@ async function askAI(){
        ================================================================ */
     (function(){
       var footer=document.querySelector(".footer"); if(!footer||document.getElementById("tmBox")) return;
-      var NOMOR_WA="62882005034977";
+      var NOMOR_WA="6288286697377";
       var PROJECT_ID="aroma-semarang", API_KEY="AIzaSyAWMBRY8TAJMCLSqTdMVKlo_U1aQCGa51k";
 
       function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c];});}
