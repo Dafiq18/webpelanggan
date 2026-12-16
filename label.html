@@ -91,7 +91,7 @@ textarea:focus{border-color:var(--or)}
     <p class="sub">Tampil di bagian PENGIRIM pada label. Tersimpan di perangkat ini.</p>
     <div class="set">
       <div><label>Nama toko</label><input id="sNama" placeholder="Aroma Semarang"></div>
-      <div><label>Nomor WhatsApp toko</label><input id="sWa" placeholder="0882005034977"></div>
+      <div><label>Nomor WhatsApp toko</label><input id="sWa" placeholder="088286697377"></div>
       <div class="full"><label>Alamat toko (boleh kosong)</label><input id="sAlamat" placeholder="Jl. … Semarang"></div>
     </div>
     <div class="acts"><span style="font-size:13px;color:var(--mut)">Ukuran kertas:</span>
@@ -114,7 +114,7 @@ function sv(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 try{ localStorage.setItem("aromaAdminAktif","1"); }catch(e){}
 
 /* ---------- pengaturan toko ---------- */
-var toko={nama:"Aroma Semarang",wa:"0882005034977",alamat:""};
+var toko={nama:"Aroma Semarang",wa:"088286697377",alamat:""};
 try{ var t=JSON.parse(ls(KSET)||"null"); if(t&&typeof t==="object") toko={nama:t.nama||toko.nama,wa:t.wa||toko.wa,alamat:t.alamat||""}; }catch(e){}
 $("sNama").value=toko.nama; $("sWa").value=toko.wa; $("sAlamat").value=toko.alamat;
 ["sNama","sWa","sAlamat"].forEach(function(id){ $(id).oninput=function(){ toko={nama:$("sNama").value.trim(),wa:$("sWa").value.trim(),alamat:$("sAlamat").value.trim()}; sv(KSET,JSON.stringify(toko)); gambar(); }; });
