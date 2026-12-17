@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Latar Web — Aroma Semarang</title>
+<style>
+:root{--bg:#0b1120;--panel:#121a2e;--panel2:#18223b;--line:rgba(255,255,255,.1);--tx:#eef2ff;--mut:#9aa6c4;--or:#ee4d2d;--or2:#ff7337;--ok:#34d399;--bad:#fb7185}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.top{position:sticky;top:0;z-index:20;background:rgba(11,17,32,.94);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;gap:10px;align-items:center}
+.top h1{margin:0;font-size:18px;flex:1}
+.top a{color:var(--mut);text-decoration:none;font-weight:700}
+.wrap{max-width:900px;margin:0 auto;padding:16px;display:grid;gap:14px}
+@media(min-width:760px){.wrap{grid-template-columns:1fr 250px;align-items:start}.kolom{grid-column:1}.pv{grid-column:2;grid-row:1/span 3;position:sticky;top:76px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h2{margin:0 0 4px;font-size:15px}
+.sub{color:var(--mut);font-size:12px;margin:0 0 10px}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.tm button{border:2px solid var(--line);border-radius:12px;height:110px;color:#fff;font:700 12px/1 inherit;cursor:pointer;display:flex;align-items:flex-end;padding:8px;text-shadow:0 1px 4px #000;background-size:cover;background-position:center}
+.tm button.on{border-color:var(--or);box-shadow:0 0 0 2px rgba(238,77,45,.35)}
+.sw button{border:2px solid var(--line);border-radius:12px;height:74px;color:#fff;font:700 12px/1 inherit;cursor:pointer;display:flex;align-items:flex-end;padding:8px;text-shadow:0 1px 3px #000;background-size:cover}
+.sw button.on{border-color:var(--or);box-shadow:0 0 0 2px rgba(238,77,45,.35)}
+.btn{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--panel2);border:1px solid var(--line)}
+.btn.p{background:linear-gradient(135deg,var(--or),var(--or2));border:0}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+input[type=text]{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;margin-top:8px}
+input[type=range]{width:100%;margin-top:8px}
+.info{font-size:12px;color:var(--mut);margin-top:8px;min-height:18px}
+.info.ok{color:var(--ok)}.info.bad{color:var(--bad)}
+.pvbox{width:100%;max-width:250px;aspect-ratio:9/16;border-radius:22px;border:3px solid #2a3556;overflow:hidden;position:relative;margin:0 auto;background:#000}
+.pvbox .ly{position:absolute;inset:0}
+.pvbox .ui{position:absolute;left:10px;right:10px;top:14px;display:grid;gap:8px}
+.pvbox .ui i{display:block;height:26px;border-radius:13px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.15)}
+.pvbox .ui b{display:block;height:92px;border-radius:12px;background:rgba(18,26,46,.78);border:1px solid rgba(255,255,255,.12)}
+.hint{font-size:12px;color:var(--mut);text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="top"><a href="admin.html">← Admin</a><h1>🎨 Latar Web</h1></div>
+<div class="wrap">
+  <div class="card kolom">
+    <h2>1. Pilih tema bergambar</h2>
+    <p class="sub">Semua diam (tidak bergerak) dan tetap enak dibaca. Ketuk untuk memilih.</p>
+    <div class="tm" id="tm"></div>
+    <h2>Atau warna polos</h2>
+    <div class="sw" id="sw"></div>
+  </div>
+
+  <div class="card kolom">
+    <h2>2. Atau pakai foto sendiri</h2>
+    <p class="sub">Foto dari galeri HP / komputer akan dikecilkan otomatis lalu diunggah ke GitHub-mu. Bisa juga tempel alamat gambar dari internet.</p>
+    <input type="file" id="file" accept="image/*" hidden>
+    <div class="row"><button class="btn" id="pilih">📷 Pilih foto dari galeri</button><button class="btn" id="hapus">Hapus foto</button></div>
+    <input type="text" id="url" placeholder="atau tempel alamat gambar: https://..." autocomplete="off" inputmode="url">
+    <div class="info" id="info"></div>
+    <label style="display:block;margin-top:12px;font-weight:700">Gelapkan latar: <span id="gv">55</span>%</label>
+    <input type="range" id="gelap" min="0" max="90" step="5" value="55">
+    <div class="sub" style="margin-top:4px">Makin gelap, tulisan makin jelas. Tema: 20–40%. Foto: 50–70%.</div>
+  </div>
+
+  <div class="card kolom">
+    <button class="btn p" id="simpan" style="width:100%">💾 Simpan & terapkan ke toko</button>
+    <div class="info" id="info2"></div>
+    <div class="row"><button class="btn" id="bawaan">Kembali ke bawaan (Elegan)</button></div>
+  </div>
+
+  <div class="card pv"><h2 style="text-align:center">Contoh tampilan</h2><div class="pvbox"><div class="ly" id="ly"></div><div class="ui"><i></i><b></b><b></b></div></div><div class="hint" id="pvTeks"></div></div>
+</div>
+
+<script src="latar-tema.js"></script>
+<script>
+(function(){
+"use strict";
+var P={elegan:["#0b0912","#120e1c","rgba(212,175,55,.16)","rgba(124,58,237,.17)","Elegan"],
+ malam:["#070d1c","#0c1530","rgba(56,189,248,.15)","rgba(99,102,241,.20)","Malam biru"],
+ mawar:["#120a10","#1d0f19","rgba(244,114,182,.17)","rgba(190,24,93,.17)","Mawar"],
+ zamrud:["#07120f","#0b1d17","rgba(52,211,153,.14)","rgba(212,175,55,.10)","Zamrud"],
+ emas:["#0c0a06","#17110a","rgba(251,191,36,.19)","rgba(180,83,9,.17)","Emas"],
+ hitam:["#050505","#0b0b0b","rgba(255,255,255,.05)","rgba(255,255,255,.03)","Polos hitam"]};
+var L={mode:"preset",preset:"elegan",tema:"",foto:"",gelap:55}, sha=null;
+var TM=window.LATAR_TEMA||{urut:[],tema:{},uri:function(){return "";}};
+function $(i){ return document.getElementById(i); }
+function ls(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } }
+function info(id,t,c){ var e=$(id); e.textContent=t||""; e.className="info "+(c||""); }
+var g=ls("aromaAdminGithub")||{};
+function apiUrl(path){ return "https://api.github.com/repos/"+encodeURIComponent(g.owner)+"/"+encodeURIComponent(g.repo)+"/contents/"+path; }
+function hdr(){ return {"Authorization":"Bearer "+g.token,"Accept":"application/vnd.github+json","Content-Type":"application/json"}; }
+function adaToken(){ return g.owner&&g.repo&&g.token; }
+function dariBase64(s){ return decodeURIComponent(escape(atob(s.replace(/\n/g,"")))); }
+function keBase64(s){ return btoa(unescape(encodeURIComponent(s))); }
+
+function lapis(l){
+  if(l.mode==="tema"&&TM.tema[l.tema]){ var a0=(Number(l.gelap)||0)/100; return {background:"linear-gradient(rgba(0,0,0,"+a0+"),rgba(0,0,0,"+a0+")),url(\""+TM.uri(l.tema)+"\") center/cover no-repeat"}; }
+  var p=P[l.preset]||P.elegan, foto=String(l.foto||""), url=/^https:\/\//.test(foto)?foto:(foto?foto:"");
+  if(l.mode==="foto"&&url){
+    var a=(Number(l.gelap)||0)/100;
+    return {background:"linear-gradient(rgba(0,0,0,"+a+"),rgba(0,0,0,"+a+")),url(\""+encodeURI(url)+"\") center/cover no-repeat"};
+  }
+  return {background:"radial-gradient(130px 110px at 100% 0%,"+p[2]+",transparent 70%),radial-gradient(150px 130px at 0% 100%,"+p[3]+",transparent 70%),linear-gradient(180deg,"+p[1]+" 0%,"+p[0]+" 55%)"};
+}
+function gambar(){
+  var tg=$("tm"); tg.innerHTML="";
+  TM.urut.forEach(function(k){
+    var b=document.createElement("button"); b.type="button"; b.textContent=TM.tema[k].nama;
+    b.style.backgroundImage='url("'+TM.uri(k)+'")';
+    if(L.mode==="tema"&&L.tema===k) b.className="on";
+    b.onclick=function(){ L.mode="tema"; L.tema=k; if(L.gelap>45||L.gelap<10) L.gelap=25; gambar(); };
+    tg.appendChild(b);
+  });
+  var s=$("sw"); s.innerHTML="";
+  Object.keys(P).forEach(function(k){
+    var b=document.createElement("button"); b.type="button"; b.textContent=P[k][4];
+    b.style.background=lapis({mode:"preset",preset:k}).background;
+    if(L.mode==="preset"&&L.preset===k) b.className="on";
+    b.onclick=function(){ L.mode="preset"; L.preset=k; gambar(); };
+    s.appendChild(b);
+  });
+  $("ly").style.background=lapis(L).background;
+  $("url").value=/^https:\/\//.test(L.foto)?L.foto:"";
+  $("gelap").value=L.gelap; $("gv").textContent=L.gelap;
+  $("pvTeks").textContent=L.mode==="tema"&&TM.tema[L.tema]?"Memakai tema: "+TM.tema[L.tema].nama:(L.mode==="foto"&&L.foto?"Memakai foto":"Memakai warna: "+(P[L.preset]||P.elegan)[4]);
+}
+function rapikan(l){
+  if(l&&typeof l==="object"){
+    if(l.mode==="foto"||l.mode==="tema") L.mode=l.mode;
+    if(typeof l.tema==="string") L.tema=l.tema;
+    if(P[l.preset]) L.preset=l.preset;
+    if(typeof l.foto==="string") L.foto=l.foto;
+    if(isFinite(Number(l.gelap))) L.gelap=Math.max(0,Math.min(90,Math.round(Number(l.gelap))));
+  }
+}
+function muat(){
+  if(adaToken()){
+    fetch(apiUrl("config.json")+"?ref="+encodeURIComponent(g.branch||"main")+"&t="+Date.now(),{headers:hdr()}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
+      sha=j.sha; var c={}; try{ c=JSON.parse(dariBase64(j.content)); }catch(e){} rapikan(c.latar); gambar();
+    }).catch(function(){ info("info2","Tidak bisa membaca config.json dari GitHub. Cek token di Admin → Terbitkan.","bad"); gambar(); });
+  } else {
+    fetch("config.json?v="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok?r.json():{}; }).then(function(c){ rapikan(c.latar); gambar(); }).catch(function(){ gambar(); });
+    info("info2","Data GitHub belum diisi. Buka Admin → Terbitkan → Otomatis, isi akun, repo, dan token dulu agar bisa menyimpan.","bad");
+  }
+}
+$("url").oninput=function(){ var v=this.value.trim(); L.foto=v; if(/^https:\/\//.test(v)){ L.mode="foto"; } gambar2(); };
+function gambar2(){ var tmp=$("url").value; gambar(); $("url").value=tmp; }
+$("gelap").oninput=function(){ L.gelap=Number(this.value)||0; $("gv").textContent=L.gelap; $("ly").style.background=lapis(L).background; };
+$("hapus").onclick=function(){ L.foto=""; if(L.mode==="foto") L.mode="preset"; info("info",""); gambar(); };
+$("bawaan").onclick=function(){ L={mode:"preset",preset:"elegan",tema:"",foto:"",gelap:55}; gambar(); info("info2","Sudah kembali ke Elegan. Tekan Simpan untuk menerapkan."); };
+$("pilih").onclick=function(){ $("file").click(); };
+$("file").onchange=function(){
+  var f=this.files&&this.files[0]; this.value=""; if(!f) return;
+  if(!adaToken()){ info("info","Isi dulu akun, repo, dan token GitHub di Admin → Terbitkan → Otomatis, lalu coba lagi. (Atau tempel alamat gambar di kolom di bawah.)","bad"); return; }
+  info("info","Mengecilkan foto…");
+  var rd=new FileReader();
+  rd.onerror=function(){ info("info","Foto tidak bisa dibaca.","bad"); };
+  rd.onload=function(){
+    var im=new Image();
+    im.onerror=function(){ info("info","File ini bukan gambar yang bisa dibuka.","bad"); };
+    im.onload=function(){
+      var m=1600, w=im.naturalWidth, h=im.naturalHeight, k=Math.min(1,m/Math.max(w,h)); w=Math.round(w*k); h=Math.round(h*k);
+      var c=document.createElement("canvas"); c.width=w; c.height=h; var x=c.getContext("2d"); x.fillStyle="#000"; x.fillRect(0,0,w,h); x.drawImage(im,0,0,w,h);
+      var data=c.toDataURL("image/jpeg",.82).split(",")[1], path="latar/latar-"+Date.now().toString(36)+".jpg";
+      info("info","Mengunggah foto…");
+      fetch(apiUrl(path),{method:"PUT",headers:hdr(),body:JSON.stringify({message:"Tambah foto latar dari admin panel",content:data,branch:g.branch||"main"})}).then(function(res){
+        if(res.status===401||res.status===403) throw new Error("Token ditolak. Cek token dan izin Contents: Read and write.");
+        if(!res.ok) throw new Error("Gagal mengunggah ("+res.status+").");
+        L.foto=path; L.mode="foto"; gambar(); $("ly").style.background="linear-gradient(rgba(0,0,0,"+(L.gelap/100)+"),rgba(0,0,0,"+(L.gelap/100)+")),url(\""+URL.createObjectURL(f)+"\") center/cover no-repeat";
+        info("info","✔ Foto terunggah. Tekan Simpan & terapkan.","ok");
+      }).catch(function(e){ info("info",e.message||"Gagal terhubung.","bad"); });
+    };
+    im.src=rd.result;
+  };
+  rd.readAsDataURL(f);
+};
+$("simpan").onclick=function(){
+  if(!adaToken()){ info("info2","Data GitHub belum diisi (Admin → Terbitkan → Otomatis).","bad"); return; }
+  if(L.mode==="foto"&&!L.foto){ L.mode="preset"; } if(L.mode==="tema"&&!TM.tema[L.tema]){ L.mode="preset"; }
+  var b=this; b.disabled=true; info("info2","Menyimpan…");
+  /* ambil config.json terbaru supaya pengaturan lain tidak tertimpa */
+  fetch(apiUrl("config.json")+"?ref="+encodeURIComponent(g.branch||"main")+"&t="+Date.now(),{headers:hdr()}).then(function(r){
+    if(r.status===404) return {sha:null,c:{}};
+    if(!r.ok) throw new Error("Tidak bisa membaca config.json ("+r.status+").");
+    return r.json().then(function(j){ var c={}; try{ c=JSON.parse(dariBase64(j.content)); }catch(e){} return {sha:j.sha,c:c}; });
+  }).then(function(o){
+    o.c.latar={mode:L.mode,preset:L.preset,tema:L.tema,foto:L.foto,gelap:L.gelap};
+    var body={message:"Ubah latar web dari admin panel",content:keBase64(JSON.stringify(o.c,null,2)+"\n"),branch:g.branch||"main"}; if(o.sha) body.sha=o.sha;
+    return fetch(apiUrl("config.json"),{method:"PUT",headers:hdr(),body:JSON.stringify(body)});
+  }).then(function(res){
+    if(res.status===401||res.status===403) throw new Error("Token ditolak. Cek token dan izin Contents: Read and write.");
+    if(res.status===409||res.status===422) throw new Error("config.json baru saja berubah. Muat ulang halaman ini lalu coba lagi.");
+    if(!res.ok) throw new Error("Gagal menyimpan ("+res.status+").");
+    info("info2","✔ Tersimpan. Latar baru tampil di toko dalam 1–2 menit (muat ulang halaman toko).","ok");
+  }).catch(function(e){ info("info2",e.message||"Gagal terhubung.","bad"); }).then(function(){ b.disabled=false; });
+};
+muat();
+})();
+</script>
+</body>
+</html>
