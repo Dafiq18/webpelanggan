@@ -119,7 +119,7 @@ ol.st b{color:#ffb199}
     <button class="nav" data-p="toko"><i>🏪</i>Toko</button>
     <button class="nav" data-p="terbit"><i>🚀</i>Terbitkan</button>
     <div class="sp"></div>
-    <a href="produk.html">🏷️ Kelola Produk</a> <a href="index.html" target="_blank">↗ Lihat toko</a>
+    <a href="produk.html">🏷️ Kelola Produk</a> <a href="latar.html">🎨 Latar Web</a> <a href="index.html" target="_blank">↗ Lihat toko</a>
   </aside>
 
   <main class="main">
@@ -290,6 +290,7 @@ function rapikan(c){
     if(c.promo&&typeof c.promo==="object") o.promo={aktif:!!c.promo.aktif,persen:Math.max(0,Math.min(90,Number(c.promo.persen)||0)),teks:String(c.promo.teks||""),sampai:String(c.promo.sampai||"")};
     if(typeof c.gabung==="boolean") o.gabung=c.gabung;
     if(c.toko&&typeof c.toko==="object") o.toko={wa:String(c.toko.wa||"").replace(/[^\d]/g,"").slice(0,16)};
+    if(c.latar&&typeof c.latar==="object") o.latar=c.latar;
     if(Array.isArray(c.botol)) o.botol=c.botol.filter(function(b){return b&&b.nama;}).map(function(b){var x={nama:String(b.nama),harga:Math.max(0,Number(b.harga)||0)}; if(Array.isArray(b.ukuran)&&b.ukuran.length) x.ukuran=b.ukuran.map(String); if(b.gambar) x.gambar=String(b.gambar).slice(0,300); if(Array.isArray(b.warna)&&b.warna.length) x.warna=b.warna.filter(function(k){return k&&k.nama;}).map(function(k){return {nama:String(k.nama).slice(0,30),hex:/^#[0-9a-fA-F]{6}$/.test(k.hex)?k.hex:"#cccccc"};}); return x;});
     if(Array.isArray(c.voucher)) o.voucher=c.voucher.filter(function(v){return v&&v.kode;}).map(function(v){var x={kode:String(v.kode).toUpperCase(),judul:String(v.judul||v.kode),tipe:v.tipe==="nominal"?"nominal":"persen",nilai:Number(v.nilai)||0,min:Math.max(0,Number(v.min)||0)}; if(Number(v.maks)>0&&x.tipe==="persen") x.maks=Number(v.maks); x.sampai=String(v.sampai||""); x.publik=!!v.publik; return x;});
   }
