@@ -10669,4 +10669,112 @@ body::after{
   }catch(e){}
 })();
 </script>
-<!-- ===== AKHIR KODE KATEGORI-MANUAL ===== --></body></html>
+<!-- ===== AKHIR KODE KATEGORI-MANUAL ===== --><!-- ===== KODE FITUR-BARU: tombol Bagikan + bagian Terlaris/Baru masuk + nomor WA dari config.json ===== -->
+<style>
+#ftBagikan{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:10px 16px;border:1px solid #ee4d2d;border-radius:10px;background:#fff;color:#ee4d2d;font:700 14px/1 inherit;cursor:pointer}
+#ftBagikan:active{background:#fff3ef}
+.ft-strip{margin:14px 12px 4px}
+.ft-strip h3{margin:0 0 8px;font-size:15px;font-weight:800}
+.ft-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ft-row::-webkit-scrollbar{display:none}
+.ft-tile{flex:0 0 132px;border:1px solid rgba(128,128,128,.25);border-radius:12px;background:#fff;color:#222;overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit}
+.ft-tile .im{height:104px;background:#f4f4f4 center/contain no-repeat}
+.ft-tile .tx{padding:8px 9px 10px}
+.ft-tile b{display:block;font-size:12.5px;line-height:1.25;max-height:2.5em;overflow:hidden}
+.ft-tile small{display:block;color:#777;font-size:11px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ft-tile em{display:block;font-style:normal;color:#ee4d2d;font-weight:800;font-size:13px;margin-top:5px}
+</style>
+<script>
+(function(){
+  var list=document.getElementById("productList"); if(!list||window.__ftBaru) return; window.__ftBaru=1;
+  function $(i){ return document.getElementById(i); }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c];}); }
+
+  /* 1. tombol Bagikan di detail parfum */
+  function linkParfum(kode){ return location.origin+location.pathname+"?p="+encodeURIComponent(kode); }
+  function pasangBagikan(){
+    var f=document.querySelector("#modal .facts"); if(!f||$("ftBagikan")) return;
+    var b=document.createElement("button"); b.type="button"; b.id="ftBagikan"; b.textContent="📤 Bagikan parfum ini";
+    b.onclick=function(){
+      var kode=($("mCode2")||{}).textContent||"", nama=($("mName")||{}).textContent||"parfum ini", brand=($("mBrand")||{}).textContent||"";
+      var url=linkParfum(kode), teks="Lihat "+nama+(brand?" ("+brand+")":"")+" di Aroma Semarang";
+      if(navigator.share){ navigator.share({title:nama,text:teks,url:url}).catch(function(){}); return; }
+      window.open("https://wa.me/?text="+encodeURIComponent(teks+"\n"+url),"_blank");
+    };
+    f.parentNode.appendChild(b);
+  }
+  pasangBagikan();
+
+  /* buka parfum dari link ?p=KODE */
+  var minta=""; try{ minta=(new URLSearchParams(location.search)).get("p")||""; }catch(e){}
+  function bukaDariLink(){
+    if(!minta) return true;
+    var ds=list.querySelectorAll(".detail-data"), k=minta.toUpperCase();
+    for(var i=0;i<ds.length;i++){
+      if(String(ds[i].getAttribute("data-code")||"").toUpperCase()===k){
+        var c=ds[i].closest(".card"), b=c&&c.querySelector("[data-open-detail]");
+        if(b){ b.click(); var md=$("modal"); if(md&&md.classList.contains("open")){ minta=""; return true; } return false; }
+      }
+    }
+    return false;
+  }
+  var coba=0; (function ulang(){ if(bukaDariLink()||++coba>20) return; setTimeout(ulang,500); })();
+
+  /* 2. bagian Terlaris / Baru masuk (dari lencana di Kelola Produk) */
+  var DAFTAR=[{kunci:"TERLARIS",judul:"⭐ Terlaris",id:"ftTerlaris"},{kunci:"BARU",judul:"🆕 Baru masuk",id:"ftBaru"}];
+  function harga(card){
+    var td=card.querySelectorAll(".prices tbody tr:first-child td"), m=0;
+    for(var i=1;i<td.length;i++){ var n=parseInt(String(td[i].textContent).replace(/\D/g,""),10); if(n>0&&(!m||n<m)) m=n; }
+    return m?("Mulai Rp"+m.toLocaleString("id-ID")):"";
+  }
+  var tunda=null;
+  function bangun(){
+    var cari=$("searchInput"), tampil=!(cari&&cari.value.trim());
+    DAFTAR.forEach(function(d){
+      var lama=$(d.id); if(lama) lama.remove();
+      var kartu=[].filter.call(list.querySelectorAll(".card"),function(c){ var l=c.querySelector(".kt-lencana"); return l&&String(l.textContent).trim().toUpperCase()===d.kunci; }).slice(0,12);
+      if(!kartu.length||!tampil) return;
+      var s=document.createElement("section"); s.className="ft-strip"; s.id=d.id;
+      s.innerHTML='<h3>'+d.judul+'</h3><div class="ft-row"></div>';
+      var row=s.querySelector(".ft-row");
+      kartu.forEach(function(c){
+        var im=c.querySelector(".bottle-wrap img"), h2=c.querySelector("h2"), br=c.querySelector(".brand");
+        var t=document.createElement("button"); t.type="button"; t.className="ft-tile";
+        t.innerHTML='<div class="im"></div><div class="tx"><b>'+esc(h2?h2.textContent:"")+'</b><small>'+esc(br?br.textContent:"")+'</small><em>'+esc(harga(c))+'</em></div>';
+        if(im&&im.getAttribute("src")) t.querySelector(".im").style.backgroundImage='url("'+im.getAttribute("src").replace(/"/g,"%22")+'")';
+        t.onclick=function(){ var b=c.querySelector("[data-open-detail]"); if(b) b.click(); };
+        row.appendChild(t);
+      });
+      list.parentNode.insertBefore(s,list);
+    });
+  }
+  function jadwal(){ clearTimeout(tunda); tunda=setTimeout(bangun,250); }
+  try{ new MutationObserver(function(m){ for(var i=0;i<m.length;i++){ var t=m[i].target; if(t&&t.closest&&t.closest(".ft-strip")) continue; jadwal(); return; } }).observe(list,{childList:true,subtree:true,characterData:true}); }catch(e){}
+  var ci=$("searchInput"); if(ci) ci.addEventListener("input",jadwal);
+  setTimeout(bangun,800); setTimeout(bangun,2500);
+
+  /* 3. nomor WhatsApp dari config.json ("toko") */
+  var LAMA=["088286697377","6288286697377"];
+  function jadi62(s){ s=String(s||"").replace(/\D/g,""); if(s.indexOf("0")===0) s="62"+s.slice(1); return s; }
+  function jadi0(s){ s=jadi62(s); return s?("0"+s.slice(2)):""; }
+  fetch("config.json?v="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).then(function(c){
+    var t=c&&c.toko; if(!t||typeof t!=="object") return;
+    var wa62=jadi62(t.wa), wa0=jadi0(t.wa);
+    if(wa62.length>=9&&wa62!==LAMA[1]){
+      var asli=window.open;
+      window.open=function(u){ if(typeof u==="string") u=u.split("wa.me/"+LAMA[1]).join("wa.me/"+wa62); arguments[0]=u; return asli.apply(window,arguments); };
+      function ganti(n){
+        if(n.nodeType===3){ if(n.nodeValue.indexOf(LAMA[0])>-1) n.nodeValue=n.nodeValue.split(LAMA[0]).join(wa0); return; }
+        if(n.nodeType!==1||/^(SCRIPT|STYLE)$/.test(n.tagName)) return;
+        if(n.tagName==="A"&&n.href&&n.href.indexOf(LAMA[1])>-1) n.href=n.href.split(LAMA[1]).join(wa62);
+        for(var i=0;i<n.childNodes.length;i++) ganti(n.childNodes[i]);
+      }
+      var tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null);
+      var arr=[],x; while((x=tw.nextNode())){ if(x.nodeValue.indexOf(LAMA[0])>-1) arr.push(x); } arr.forEach(ganti);
+      document.querySelectorAll('a[href*="'+LAMA[1]+'"]').forEach(ganti);
+      try{ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(ganti); if(m.type==="characterData") ganti(m.target); }); }).observe(document.body,{childList:true,subtree:true,characterData:true}); }catch(e){}
+    }
+  }).catch(function(){});
+})();
+</script>
+<!-- ===== AKHIR KODE FITUR-BARU ===== --></body></html>
