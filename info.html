@@ -112,5 +112,12 @@ var TOKO = {
   var f=document.getElementById("fab"); if(ada(T.wa)) f.href="https://wa.me/"+String(T.wa).replace(/\D/g,""); else f.style.display="none";
 })();
 </script>
+<script>
+(function(){ try{ fetch("config.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(c){
+  var w=c&&c.toko?String(c.toko.wa||"").replace(/\D/g,""):""; if(w.charAt(0)==="0") w="62"+w.slice(1); if(w.length<10||w.length>15) return;
+  document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){ a.href=a.href.replace(/wa\.me\/\d+/,"wa.me/"+w); });
+  setTimeout(function(){ document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){ a.href=a.href.replace(/wa\.me\/\d+/,"wa.me/"+w); }); },800);
+ }).catch(function(){}); }catch(e){} })();
+</script>
 </body>
 </html>
