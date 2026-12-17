@@ -29,5 +29,12 @@
       ]
     }
   ],
-  "voucher": []
+  "voucher": [],
+  "latar": {
+    "mode": "tema",
+    "preset": "elegan",
+    "tema": "malam",
+    "foto": "",
+    "gelap": 25
+  }
 }
