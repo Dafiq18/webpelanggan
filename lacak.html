@@ -143,6 +143,7 @@ var FIREBASE_CONFIG={
   appId:"1:92275973960:web:7653449d240a7b147d1d7d"
 };
 var NOMOR_WA="6288286697377";
+  try{ fetch("config.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(c){ var w=c&&c.toko?String(c.toko.wa||"").replace(/\D/g,""):""; if(w.charAt(0)==="0") w="62"+w.slice(1); if(w.length>=10&&w.length<=15) NOMOR_WA=w; }).catch(function(){}); }catch(e){}
 var VERSI_SDK="10.12.2";
 /* ====== JANGAN DIUBAH DI BAWAH INI ====== */
 (function(){
