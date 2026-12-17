@@ -83,6 +83,37 @@
  "hapus": [],
  "baru": [
   {
+   "kode": "XD4175",
+   "nama": "Space Age",
+   "brand": "Armaf for women and men",
+   "gender": "Unisex",
+   "aroma": "Lychee, Pear, Bergamot, Orange,  Lemon",
+   "deskripsi": "Space Age by Armaf adalah wewangian Floral Woody Musk untuk wanita dan pria. Space Age diluncurkan pada tahun 2023. Nada atas terdiri dari Leci, Pir, Bergamot, Jeruk, dan Lemon; nada tengah terdiri dari Melati dan Mawar; nada dasar terdiri dari Musk, Vanili, Tonka, dan Patchouli.",
+   "gambar": "https://images.weserv.nl/?url=https%3A%2F%2Ffimgs.net%2Fmdimg%2Fperfume-thumbs%2Fdark-375x500.93742.avif&w=520&h=700&fit=contain&output=webp",
+   "harga": {
+    "EDP": [
+     38000,
+     54000,
+     98000
+    ],
+    "LE PARFUM": [
+     42000,
+     62000,
+     118000
+    ],
+    "EXTRAIT": [
+     48000,
+     72000,
+     138000
+    ]
+   },
+   "habis": false,
+   "lencana": "BARU",
+   "kategori": [
+    "floral"
+   ]
+  },
+  {
    "kode": "BT-805373",
    "nama": "Mad About You",
    "brand": "Bath & Body Works for women",
