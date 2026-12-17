@@ -116,6 +116,7 @@ ol.st b{color:#ffb199}
     <button class="nav" data-p="promo"><i>🔥</i>Promo</button>
     <button class="nav" data-p="voucher"><i>🎟️</i>Voucher<em id="nV">0</em></button>
     <button class="nav" data-p="botol"><i>🍼</i>Botol<em id="nB">0</em></button>
+    <button class="nav" data-p="toko"><i>🏪</i>Toko</button>
     <button class="nav" data-p="terbit"><i>🚀</i>Terbitkan</button>
     <div class="sp"></div>
     <a href="produk.html">🏷️ Kelola Produk</a> <a href="index.html" target="_blank">↗ Lihat toko</a>
@@ -135,7 +136,21 @@ ol.st b{color:#ffb199}
         </div>
       </div>
     </section>
-
+    <section id="p-toko" hidden>
+      <h1>Pengaturan Toko</h1>
+      <p class="sub">Ubah nomor WhatsApp toko dari sini, tanpa mengedit kode. Perubahan tampil setelah kamu menekan <b>Terbitkan</b>.</p>
+      <div class="grid g2">
+        <div class="card">
+          <label class="f">Nomor WhatsApp toko</label>
+          <input class="in" id="tWa" inputmode="tel" maxlength="20" placeholder="contoh: 081234567890">
+          <div class="hint">Tulis seperti biasa (0812... atau 62812...). Dipakai di tombol checkout, tombol tanya admin, dan lacak pesanan. Kosongkan untuk memakai nomor bawaan di kode.</div>
+        </div>
+        <div class="card">
+          <h3>Yang akan dipakai toko</h3>
+          <div class="preview" id="tPrev"></div>
+        </div>
+      </div>
+    </section>
     <section id="p-promo" hidden>
       <h1>Promo Diskon</h1>
       <p class="sub">Potongan otomatis dari harga parfum untuk semua pelanggan.</p>
@@ -211,6 +226,7 @@ ol.st b{color:#ffb199}
   <button data-p="promo"><i>🔥</i>Promo</button>
   <button data-p="voucher"><i>🎟️</i>Voucher</button>
   <button data-p="botol"><i>🍼</i>Botol</button>
+  <button data-p="toko"><i>🏪</i>Toko</button>
   <button data-p="terbit"><i>🚀</i>Terbit</button>
 </nav>
 
@@ -250,7 +266,7 @@ ol.st b{color:#ffb199}
 (function(){
 "use strict";
 var UKURAN=["30 ML","50 ML","100 ML"];
-var DEFAULT={promo:{aktif:true,persen:50,teks:"PROMO DISKON 50%",sampai:""},gabung:false,
+var DEFAULT={promo:{aktif:true,persen:50,teks:"PROMO DISKON 50%",sampai:""},gabung:false,toko:{wa:""},
   botol:[{nama:"Botol standar (bawaan)",harga:0}],voucher:[]};
 var KUNCI_DRAFT="aromaAdminDraft", KUNCI_GH="aromaAdminGithub";
 var cfg=null, asli="", mulai=null;
@@ -273,6 +289,7 @@ function rapikan(c){
   if(c&&typeof c==="object"){
     if(c.promo&&typeof c.promo==="object") o.promo={aktif:!!c.promo.aktif,persen:Math.max(0,Math.min(90,Number(c.promo.persen)||0)),teks:String(c.promo.teks||""),sampai:String(c.promo.sampai||"")};
     if(typeof c.gabung==="boolean") o.gabung=c.gabung;
+    if(c.toko&&typeof c.toko==="object") o.toko={wa:String(c.toko.wa||"").replace(/[^\d]/g,"").slice(0,16)};
     if(Array.isArray(c.botol)) o.botol=c.botol.filter(function(b){return b&&b.nama;}).map(function(b){var x={nama:String(b.nama),harga:Math.max(0,Number(b.harga)||0)}; if(Array.isArray(b.ukuran)&&b.ukuran.length) x.ukuran=b.ukuran.map(String); if(b.gambar) x.gambar=String(b.gambar).slice(0,300); if(Array.isArray(b.warna)&&b.warna.length) x.warna=b.warna.filter(function(k){return k&&k.nama;}).map(function(k){return {nama:String(k.nama).slice(0,30),hex:/^#[0-9a-fA-F]{6}$/.test(k.hex)?k.hex:"#cccccc"};}); return x;});
     if(Array.isArray(c.voucher)) o.voucher=c.voucher.filter(function(v){return v&&v.kode;}).map(function(v){var x={kode:String(v.kode).toUpperCase(),judul:String(v.judul||v.kode),tipe:v.tipe==="nominal"?"nominal":"persen",nilai:Number(v.nilai)||0,min:Math.max(0,Number(v.min)||0)}; if(Number(v.maks)>0&&x.tipe==="persen") x.maks=Number(v.maks); x.sampai=String(v.sampai||""); x.publik=!!v.publik; return x;});
   }
@@ -295,11 +312,18 @@ function tandai(){
   $("json").value=teksJson();
   gambarRingkas();
 }
-function gambarSemua(){ isiPromo(); gambarVoucher(); gambarBotol(); tandai(); }
+function waRapi(s){ s=String(s||"").replace(/\D/g,""); if(s.indexOf("0")===0) s="62"+s.slice(1); return s; }
+function gambarToko(){
+  var w=waRapi(cfg.toko.wa), ok=w.length>=10&&w.length<=15;
+  $("tPrev").innerHTML=cfg.toko.wa?('<div class="t">💬 +'+esc(w)+'</div><div style="color:#cbd5e1;font-size:13px;margin-top:4px">Link: wa.me/'+esc(w)+'</div><div style="margin-top:10px">'+(ok?'<span class="pill ok">● Nomor terlihat benar</span>':'<span class="pill off">● Nomor terlalu pendek / panjang</span>')+'</div>'):'<div style="color:#cbd5e1;font-size:13px">Memakai nomor bawaan di kode web.</div>';
+}
+function isiToko(){ $("tWa").value=cfg.toko.wa||""; gambarToko(); }
+$("tWa").oninput=function(){ cfg.toko.wa=this.value.replace(/[^\d]/g,"").slice(0,16); gambarToko(); tandai(); };
+function gambarSemua(){ isiPromo(); isiToko(); gambarVoucher(); gambarBotol(); tandai(); }
 
 /* ---------- navigasi ---------- */
 function buka(p){
-  ["ringkasan","promo","voucher","botol","terbit"].forEach(function(x){ $("p-"+x).hidden=(x!==p); });
+  ["ringkasan","promo","voucher","botol","toko","terbit"](function(x){ $("p-"+x).hidden=(x!==p); });
   document.querySelectorAll("[data-p]").forEach(function(b){ b.classList.toggle("on",b.getAttribute("data-p")===p); });
   window.scrollTo(0,0);
 }
