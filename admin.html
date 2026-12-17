@@ -323,7 +323,7 @@ function gambarSemua(){ isiPromo(); isiToko(); gambarVoucher(); gambarBotol(); t
 
 /* ---------- navigasi ---------- */
 function buka(p){
-  ["ringkasan","promo","voucher","botol","toko","terbit"](function(x){ $("p-"+x).hidden=(x!==p); });
+  ["ringkasan","promo","voucher","botol","toko","terbit"].forEach(function(x){ $("p-"+x).hidden=(x!==p); });
   document.querySelectorAll("[data-p]").forEach(function(b){ b.classList.toggle("on",b.getAttribute("data-p")===p); });
   window.scrollTo(0,0);
 }
