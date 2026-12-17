@@ -10777,4 +10777,50 @@ body::after{
   }).catch(function(){});
 })();
 </script>
-<!-- ===== AKHIR KODE FITUR-BARU ===== --></body></html>
+<!-- ===== AKHIR KODE FITUR-BARU ===== --><!-- ===== KODE LATAR-ADMIN: latar web diatur dari admin (tema bergambar, warna, foto galeri, atau alamat gambar) ===== -->
+<script src="latar-tema.js"></script>
+<script>
+(function(){
+  var P={
+    elegan:["#0b0912","#120e1c","rgba(212,175,55,.16)","rgba(124,58,237,.17)"],
+    malam:["#070d1c","#0c1530","rgba(56,189,248,.15)","rgba(99,102,241,.20)"],
+    mawar:["#120a10","#1d0f19","rgba(244,114,182,.17)","rgba(190,24,93,.17)"],
+    zamrud:["#07120f","#0b1d17","rgba(52,211,153,.14)","rgba(212,175,55,.10)"],
+    emas:["#0c0a06","#17110a","rgba(251,191,36,.19)","rgba(180,83,9,.17)"],
+    hitam:["#050505","#0b0b0b","rgba(255,255,255,.05)","rgba(255,255,255,.03)"]
+  };
+  function css(l){
+    l=l&&typeof l==="object"?l:{};
+    var foto=String(l.foto||"").trim(), ok=/^(https:\/\/|latar\/)/.test(foto);
+    var base=
+      "#bgDaun,#bgDaun2,#bgHias{display:none!important}";
+    var tema=(l.mode==="tema"&&window.LATAR_TEMA&&LATAR_TEMA.tema[l.tema])?LATAR_TEMA.uri(l.tema):"";
+    if((l.mode==="foto"&&ok)||tema){
+      var a=Math.max(0,Math.min(90,Number(l.gelap)||0))/100, u=tema||foto.replace(/["'\\()\s]/g,function(c){return encodeURIComponent(c);});
+      return base+
+        "html{background:#000!important}body{background:none!important}"+
+        'body::after{content:""!important;position:fixed;inset:0;pointer-events:none;z-index:-1;'+
+        'background-image:linear-gradient(rgba(0,0,0,'+a+'),rgba(0,0,0,'+a+')),url("'+u+'")!important;'+
+        'background-position:center,center!important;background-size:auto,cover!important;background-repeat:no-repeat,no-repeat!important}';
+    }
+    var p=P[l.preset]||P.elegan;
+    return base+
+      "html{background:"+p[0]+"!important}"+
+      "body{background-color:"+p[0]+"!important;background-image:linear-gradient(180deg,"+p[1]+" 0%,"+p[0]+" 55%)!important;background-attachment:scroll!important}"+
+      'body::after{content:""!important;position:fixed;inset:0;pointer-events:none;z-index:1;'+
+      "background-image:radial-gradient(520px 420px at 100% 0%,"+p[2]+",transparent 70%),radial-gradient(620px 520px at 0% 100%,"+p[3]+",transparent 70%),radial-gradient(120% 90% at 50% 50%,transparent 60%,rgba(0,0,0,.38) 100%)!important;"+
+      "background-size:auto!important;background-position:0 0!important;background-repeat:repeat!important}";
+  }
+  var st=document.getElementById("ltAdmin");
+  if(!st){ st=document.createElement("style"); st.id="ltAdmin"; }
+  document.body.appendChild(st);
+  var simpan=null; try{ simpan=localStorage.getItem("aromaLatarCss"); }catch(e){}
+  st.textContent=simpan||css(null);
+  try{
+    fetch("config.json?v="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).then(function(c){
+      var t=css(c&&c.latar); st.textContent=t; try{ localStorage.setItem("aromaLatarCss",t); }catch(e){}
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
+<!-- ===== AKHIR KODE LATAR-ADMIN ===== --></body></html>
