@@ -10835,4 +10835,37 @@ body::after{
 .ft-tile:active{transform:scale(.98);background:rgba(40,28,70,.6)!important}
 #ftBagikan{background:rgba(255,255,255,.08)!important;color:#ffb38a!important;border-color:rgba(255,179,138,.5)!important}
 </style>
-<!-- ===== AKHIR KODE TILE-KACA ===== --></body></html>
+<!-- ===== AKHIR KODE TILE-KACA ===== --><!-- ===== KODE MASA-LENCANA: lencana BARU / TERLARIS hilang otomatis setelah beberapa hari (diatur di Kelola Produk) ===== -->
+<script>
+(function(){
+  var list=document.getElementById("productList"); if(!list||window.__masaLencana) return; window.__masaLencana=1;
+  var TGL_MULAI="2026-12-18";        /* lencana lama yang belum punya tanggal dihitung mulai tanggal ini */
+  var HARI={BARU:30,TERLARIS:0};     /* cadangan kalau produk.json belum punya pengaturan */
+  var DATA={};                       /* kode -> {lencana, tgl} */
+  function tglMs(t){ var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(t||"")); return m?new Date(+m[1],+m[2]-1,+m[3]).getTime():NaN; }
+  function awalHariIni(){ var d=new Date(); return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime(); }
+  function kadaluwarsa(l,t){
+    var h=HARI[l]; if(!(h>0)) return false;
+    var ms=tglMs(t); if(isNaN(ms)) ms=tglMs(TGL_MULAI);
+    return Math.floor((awalHariIni()-ms)/86400000)>=h;
+  }
+  function terap(){
+    var ds=list.querySelectorAll(".detail-data"), tunda=false;
+    for(var i=0;i<ds.length;i++){
+      var kode=ds[i].getAttribute("data-code"), d=DATA[kode]; if(!d) continue;
+      var c=ds[i].closest(".card"), lb=c&&c.querySelector(".kt-lencana");
+      if(lb&&String(lb.textContent).trim().toUpperCase()===d.lencana&&kadaluwarsa(d.lencana,d.tgl)){ lb.remove(); }
+    }
+  }
+  var t=null; function jadwal(){ clearTimeout(t); t=setTimeout(terap,150); }
+  fetch("produk.json?v="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).then(function(j){
+    if(!j) return;
+    if(j.lencanaHari&&typeof j.lencanaHari==="object"){ HARI={BARU:Number(j.lencanaHari.BARU),TERLARIS:Number(j.lencanaHari.TERLARIS)}; }
+    var u=j.ubah||{}; Object.keys(u).forEach(function(k){ if(u[k]&&u[k].lencana) DATA[k]={lencana:String(u[k].lencana).toUpperCase(),tgl:u[k].lencanaTgl}; });
+    (j.baru||[]).forEach(function(b){ if(b&&b.kode&&b.lencana) DATA[b.kode]={lencana:String(b.lencana).toUpperCase(),tgl:b.lencanaTgl}; });
+    jadwal(); setTimeout(terap,1200); setTimeout(terap,3000);
+    try{ new MutationObserver(jadwal).observe(list,{childList:true,subtree:true}); }catch(e){}
+  }).catch(function(){});
+})();
+</script>
+<!-- ===== AKHIR KODE MASA-LENCANA ===== --></body></html>
