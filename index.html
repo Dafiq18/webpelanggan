@@ -10868,4 +10868,140 @@ body::after{
   }).catch(function(){});
 })();
 </script>
-<!-- ===== AKHIR KODE MASA-LENCANA ===== --></body></html>
+<!-- ===== AKHIR KODE MASA-LENCANA ===== --><!-- ===== KODE NOTES-ADMIN: top/mid/base notes, aroma, waktu pakai & deskripsi bisa diubah dari Kelola Produk ===== -->
+<script>
+(function(){
+  var list=document.getElementById("productList"); if(!list||window.__notesAdmin) return; window.__notesAdmin=1;
+  var DATA={}, SALIN=[["top","top"],["mid","mid"],["base","base"],["aroma","accord"],["waktu","occasion"],["deskripsi","desc"]];
+  function terap(){
+    var ds=list.querySelectorAll(".detail-data");
+    for(var i=0;i<ds.length;i++){
+      var d=ds[i], k=d.getAttribute("data-code"), x=DATA[k]; if(!x) continue;
+      var tanda=JSON.stringify(x); if(d.getAttribute("data-na")===tanda) continue;
+      SALIN.forEach(function(p){ if(typeof x[p[0]]==="string") d.dataset[p[1]]=x[p[0]]; });
+      var c=d.closest(".card");
+      if(c){
+        if(typeof x.deskripsi==="string"&&x.deskripsi){ var pd=c.querySelector("p.desc"); if(pd) pd.textContent=x.deskripsi; }
+        var sp=c.querySelectorAll(".chips span");
+        if(typeof x.aroma==="string"&&x.aroma&&sp[0]&&!x.baru) sp[0].textContent=x.aroma;
+        if(typeof x.waktu==="string"&&x.waktu&&sp[1]&&!x.baru) sp[1].textContent=x.waktu;
+      }
+      d.setAttribute("data-na",tanda);
+    }
+  }
+  var t=null; function jadwal(){ clearTimeout(t); t=setTimeout(terap,150); }
+  fetch("produk.json?v="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).then(function(j){
+    if(!j) return;
+    var u=j.ubah||{};
+    Object.keys(u).forEach(function(k){ var v=u[k]||{}, o={}, ada=false; ["top","mid","base","aroma","waktu","deskripsi"].forEach(function(f){ if(typeof v[f]==="string"){ o[f]=v[f]; ada=true; } }); if(ada) DATA[k]=o; });
+    (j.baru||[]).forEach(function(b){ if(!b||!b.kode) return; var o={baru:true}, ada=false; ["top","mid","base"].forEach(function(f){ if(typeof b[f]==="string"&&b[f]){ o[f]=b[f]; ada=true; } }); if(ada) DATA[b.kode]=o; });
+    terap(); setTimeout(terap,1000); setTimeout(terap,3000);
+    try{ new MutationObserver(jadwal).observe(list,{childList:true}); }catch(e){}
+  }).catch(function(){});
+})();
+</script>
+<!-- ===== AKHIR KODE NOTES-ADMIN ===== --><!-- ===== KODE BAHAN-NOTES: gambar bahan (nanas, vanila, dll) + nama di bawahnya pada Top / Middle / Base notes ===== -->
+<style>
+.bh-row{display:flex;flex-wrap:wrap;gap:12px 10px;margin-top:4px}
+.bh-it{width:68px;text-align:center}
+.bh-pic{width:60px;height:60px;margin:0 auto 6px;border-radius:16px;overflow:hidden;display:grid;place-items:center;font-size:32px;line-height:1;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.2),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.14)}
+.bh-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.bh-pic b{font-size:22px;color:#c4b5fd}
+.bh-nm{font-size:11.5px;line-height:1.25;color:#e2e8f0;word-break:break-word;text-transform:capitalize}
+</style>
+<script>
+(function(){
+  var ids=["mTop","mMid","mBase"], els=ids.map(function(i){ return document.getElementById(i); });
+  if(els.some(function(e){ return !e; })||window.__bahanNotes) return; window.__bahanNotes=1;
+  var BAHAN={};
+  var EMO={"nanas":"🍍","pineapple":"🍍","lemon":"🍋","lime":"🍋","jeruk nipis":"🍋","jeruk":"🍊","orange":"🍊","mandarin":"🍊","tangerine":"🍊","grapefruit":"🍊","bergamot":"🍋","apel":"🍎","apple":"🍎","green apple":"🍏","pear":"🍐","pir":"🍐","peach":"🍑","persik":"🍑","apricot":"🍑","stroberi":"🍓","strawberry":"🍓","raspberry":"🍓","blackberry":"🫐","blackcurrant":"🫐","blueberry":"🫐","cherry":"🍒","ceri":"🍒","kelapa":"🥥","coconut":"🥥","mangga":"🥭","mango":"🥭","pisang":"🍌","banana":"🍌","semangka":"🍉","melon":"🍈","anggur":"🍇","grape":"🍇","kiwi":"🥝","tomat":"🍅","tomato":"🍅","jahe":"🫚","ginger":"🫚","mint":"🌿","peppermint":"🌿","basil":"🌿","lavender":"💜","lavendel":"💜","rose":"🌹","mawar":"🌹","jasmine":"🌼","melati":"🌼","violet":"🌸","iris":"🌷","peony":"🌸","tulip":"🌷","lily":"🌸","lotus":"🪷","orange blossom":"🌼","neroli":"🌼","ylang ylang":"🌼","magnolia":"🌸","cherry blossom":"🌸","bunga":"🌸","floral":"🌸","vanilla":"🍦","vanila":"🍦","tonka bean":"🫘","tonka":"🫘","kacang":"🥜","almond":"🥜","hazelnut":"🌰","chestnut":"🌰","coffee":"☕","kopi":"☕","cocoa":"🍫","cokelat":"🍫","chocolate":"🍫","caramel":"🍯","karamel":"🍯","honey":"🍯","madu":"🍯","sugar":"🍬","cinnamon":"🪵","kayu manis":"🪵","cedar":"🪵","cedarwood":"🪵","sandalwood":"🪵","sandal":"🪵","oud":"🪵","agarwood":"🪵","gaharu":"🪵","patchouli":"🍂","vetiver":"🌾","oakmoss":"🌿","moss":"🌿","musk":"🤍","white musk":"🤍","amber":"🟠","ambergris":"🌊","ambroxan":"🌊","marine":"🌊","sea notes":"🌊","sea salt":"🧂","salt":"🧂","garam":"🧂","aquatic":"💧","water":"💧","air":"💧","ozonic":"💨","aldehydes":"✨","pepper":"🌶️","black pepper":"🌶️","pink pepper":"🌶️","lada":"🌶️","cabai":"🌶️","saffron":"🧡","kunyit":"🟡","cardamom":"🌱","kapulaga":"🌱","nutmeg":"🌰","pala":"🌰","clove":"🌱","cengkeh":"🌱","incense":"🕯️","frankincense":"🕯️","myrrh":"🕯️","leather":"👜","kulit":"👜","tobacco":"🍂","tembakau":"🍂","rum":"🥃","whiskey":"🥃","cognac":"🥃","wine":"🍷","champagne":"🥂","tea":"🍵","teh":"🍵","green tea":"🍵","apel hijau":"🍏","rhubarb":"🌱","fig":"🫒","olive":"🫒","zaitun":"🫒","coriander":"🌿","cumin":"🌿","thyme":"🌿","sage":"🌿","rosemary":"🌿","geranium":"🌿","galbanum":"🌿","eucalyptus":"🌿","pine":"🌲","pinus":"🌲","juniper":"🌲","cypress":"🌲","fir":"🌲","grass":"🌱","rumput":"🌱","green notes":"🌱","tanah":"🟤","earth":"🟤","petrichor":"🌧️","hujan":"🌧️","smoke":"💨","asap":"💨","benzoin":"🟤","labdanum":"🟤","resin":"🟤","praline":"🍫","milk":"🥛","susu":"🥛","cream":"🥛","butter":"🧈","coconut milk":"🥥","passionfruit":"🍈","lychee":"🍒","litchi":"🍒","plum":"🍑","guava":"🍐","jambu":"🍐","papaya":"🥭","cassis":"🫐","currant":"🫐","tuberose":"🌼","gardenia":"🌼","freesia":"🌼","heliotrope":"🌸","mimosa":"🌼","osmanthus":"🌼","hibiscus":"🌺","kembang sepatu":"🌺","carnation":"🌸","cyclamen":"🌸","lilac":"💜","wisteria":"💜","hyacinth":"🌷","daffodil":"🌼","chamomile":"🌼","camomile":"🌼"};
+  function kunci(n){ return String(n||"").toLowerCase().replace(/\s+/g," ").trim(); }
+  function pecah(t){ return String(t||"").split(/[,;\/&\n]|\sdan\s/i).map(function(x){ return x.replace(/\s+/g," ").trim(); }).filter(function(x){ return x&&x.length<40; }); }
+  function emoji(q){
+    if(EMO[q]) return EMO[q];
+    var ks=Object.keys(EMO).sort(function(a,b){ return b.length-a.length; });
+    for(var i=0;i<ks.length;i++){ if(q.indexOf(ks[i])>=0) return EMO[ks[i]]; }
+    return "";
+  }
+  function bangun(p){
+    var nx=p.nextElementSibling; if(nx&&nx.classList.contains("bh-row")) nx.remove();
+    p.style.display="";
+    var t=(p.textContent||"").trim(); if(!t||t==="—") return;
+    var nama=pecah(t); if(!nama.length) return;
+    var row=document.createElement("div"); row.className="bh-row";
+    nama.forEach(function(n){
+      var q=kunci(n), it=document.createElement("div"); it.className="bh-it";
+      var pic=document.createElement("div"); pic.className="bh-pic";
+      var u=BAHAN[q]; if(u&&!/^(https:\/\/|foto\/)/.test(u)) u="";
+      function cadang(){ pic.innerHTML=""; var e=emoji(q); if(e) pic.textContent=e; else { var b=document.createElement("b"); b.textContent=n.charAt(0).toUpperCase(); pic.appendChild(b); } }
+      if(u){ var im=document.createElement("img"); im.alt=n; im.loading="lazy"; im.onerror=cadang; im.src=u; pic.appendChild(im); } else cadang();
+      var nm=document.createElement("div"); nm.className="bh-nm"; nm.textContent=n;
+      it.appendChild(pic); it.appendChild(nm); row.appendChild(it);
+    });
+    p.parentNode.insertBefore(row,p.nextSibling); p.style.display="none";
+  }
+  function semua(){ els.forEach(bangun); }
+  var obs=new MutationObserver(function(ms){ ms.forEach(function(m){ var p=m.target.nodeType===3?m.target.parentNode:m.target; if(els.indexOf(p)>=0) bangun(p); }); });
+  els.forEach(function(p){ obs.observe(p,{childList:true,characterData:true,subtree:true}); });
+  fetch("produk.json?v="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).then(function(j){
+    if(!j||!j.bahan) return; Object.keys(j.bahan).forEach(function(k){ BAHAN[kunci(k)]=j.bahan[k]; }); semua();
+  }).catch(function(){});
+})();
+</script>
+<!-- ===== AKHIR KODE BAHAN-NOTES ===== --><!-- ===== KODE GALERI-PARFUM: beberapa foto di detail parfum (geser / ketuk gambar kecil / ketuk untuk memperbesar) ===== -->
+<style>
+.detail-img{position:relative}
+#ftGal{position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:6px;justify-content:center;z-index:3}
+#ftGal button{width:46px;height:46px;border-radius:10px;border:2px solid rgba(255,255,255,.25);background:#fff center/cover no-repeat;padding:0;cursor:pointer;opacity:.85}
+#ftGal button.on{border-color:#ee4d2d;opacity:1;box-shadow:0 0 0 2px rgba(238,77,45,.35)}
+#ftHit{position:absolute;right:10px;top:10px;z-index:3;background:rgba(0,0,0,.55);color:#fff;font:700 11px/1 system-ui;padding:5px 8px;border-radius:999px}
+.detail-img.ft-ada img#mImg{padding-bottom:62px;cursor:zoom-in}
+#ftZoom{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center}
+#ftZoom.on{display:flex}
+#ftZoom img{max-width:96vw;max-height:92vh;object-fit:contain}
+#ftZoom b{position:absolute;top:14px;right:18px;color:#fff;font-size:30px;line-height:1;cursor:pointer}
+</style>
+<script>
+(function(){
+  var list=document.getElementById("productList"), modal=document.getElementById("modal"), img=document.getElementById("mImg");
+  if(!list||!modal||!img||window.__galeriParfum) return; window.__galeriParfum=1;
+  var FOTO={}, daftar=[], idx=0, kodeKini="";
+  function $(i){ return document.getElementById(i); }
+  function box(){ return img.closest(".detail-img"); }
+  function bersih(){ var g=$("ftGal"), h=$("ftHit"); if(g) g.remove(); if(h) h.remove(); var b=box(); if(b) b.classList.remove("ft-ada"); daftar=[]; idx=0; }
+  function tampil(i){
+    if(i<0||i>=daftar.length) return; idx=i; img.src=daftar[i];
+    var g=$("ftGal"); if(g) [].forEach.call(g.children,function(b,k){ b.classList.toggle("on",k===i); });
+    var h=$("ftHit"); if(h) h.textContent=(i+1)+" / "+daftar.length;
+  }
+  function bangun(){
+    bersih(); var kode=($("mCode2")||{}).textContent||""; kodeKini=kode;
+    var tambah=FOTO[kode]; if(!tambah||!tambah.length) return;
+    var b=box(); if(!b) return;
+    daftar=[img.getAttribute("src")||""].concat(tambah).filter(function(x,i,a){ return x&&a.indexOf(x)===i; });
+    if(daftar.length<2) return;
+    b.classList.add("ft-ada");
+    var g=document.createElement("div"); g.id="ftGal";
+    daftar.forEach(function(u,i){ var t=document.createElement("button"); t.type="button"; t.style.backgroundImage='url("'+u.replace(/"/g,"%22")+'")'; t.onclick=function(e){ e.stopPropagation(); tampil(i); }; g.appendChild(t); });
+    var h=document.createElement("div"); h.id="ftHit";
+    b.appendChild(g); b.appendChild(h); tampil(0);
+  }
+  var obs=new MutationObserver(function(){ if(modal.classList.contains("open")){ if(kodeKini!==($("mCode2")||{}).textContent||!$("ftGal")) setTimeout(bangun,30); } else { kodeKini=""; bersih(); } });
+  obs.observe(modal,{attributes:true,attributeFilter:["class"]});
+  var x0=null; var b0=box();
+  if(b0){
+    b0.addEventListener("touchstart",function(e){ x0=e.touches[0].clientX; },{passive:true});
+    b0.addEventListener("touchend",function(e){ if(x0==null||daftar.length<2) return; var dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>45) tampil((idx+(dx<0?1:daftar.length-1))%daftar.length); },{passive:true});
+  }
+  var z=document.createElement("div"); z.id="ftZoom"; z.innerHTML='<b>×</b><img alt="">'; document.body.appendChild(z);
+  z.onclick=function(){ z.classList.remove("on"); };
+  img.addEventListener("click",function(){ if(!daftar.length) return; z.querySelector("img").src=img.src; z.classList.add("on"); });
+  fetch("produk.json?v="+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).then(function(j){
+    if(!j) return; var u=j.ubah||{};
+    Object.keys(u).forEach(function(k){ if(u[k]&&Array.isArray(u[k].fotos)) FOTO[k]=u[k].fotos.filter(function(s){ return typeof s==="string"&&/^(https:\/\/|foto\/)/.test(s); }); });
+    (j.baru||[]).forEach(function(p){ if(p&&p.kode&&Array.isArray(p.fotos)) FOTO[p.kode]=p.fotos.filter(function(s){ return typeof s==="string"&&/^(https:\/\/|foto\/)/.test(s); }); });
+    if(modal.classList.contains("open")) bangun();
+  }).catch(function(){});
+})();
+</script>
+<!-- ===== AKHIR KODE GALERI-PARFUM ===== --></body></html>
