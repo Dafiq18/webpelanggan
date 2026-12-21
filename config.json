@@ -31,10 +31,10 @@
   ],
   "voucher": [],
   "latar": {
-    "mode": "tema",
+    "mode": "foto",
     "preset": "elegan",
     "tema": "malam",
-    "foto": "",
+    "foto": "https://images.pexels.com/photos/32296537/pexels-photo-32296537.jpeg?cs=srgb&dl=pexels-the-daphne-lens-2151762624-32296537.jpg&fm=jpg",
     "gelap": 25
   }
 }
