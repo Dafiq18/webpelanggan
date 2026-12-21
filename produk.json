@@ -679,5 +679,9 @@
    "habis": false,
    "lencana": "BARU"
   }
- ]
+ ],
+ "lencanaHari": {
+  "BARU": 30,
+  "TERLARIS": 5
+ }
 }
