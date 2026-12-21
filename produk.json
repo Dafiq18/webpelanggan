@@ -83,6 +83,37 @@
  "hapus": [],
  "baru": [
   {
+   "kode": "XD4065",
+   "nama": "Delphinus",
+   "brand": "Creed for women and men",
+   "gender": "Unisex",
+   "aroma": "Almond,Incense,Pink Pepper,Black Pepper",
+   "deskripsi": "Delphinus by Creed adalah wewangian Oriental Floral untuk wanita dan pria. Ini adalah wewangian baru. Delphinus diluncurkan pada tahun 2024. Nada atas terdiri dari Almond, Kemenyan, Lada Merah Muda, dan Lada Hitam; nada tengah terdiri dari Orris, Heliotrope, dan Anggrek; nada dasar terdiri dari Vanili Bourbon, Kacang Tonka, Kulit, Amberwood, dan Patchouli.",
+   "gambar": "https://images.weserv.nl/?url=https%3A%2F%2Ffimgs.net%2Fmdimg%2Fperfume-thumbs%2Fdark-375x500.95970.avif&w=520&h=700&fit=contain&output=webp",
+   "harga": {
+    "EDP": [
+     38000,
+     54000,
+     98000
+    ],
+    "LE PARFUM": [
+     42000,
+     62000,
+     118000
+    ],
+    "EXTRAIT": [
+     48000,
+     72000,
+     138000
+    ]
+   },
+   "habis": false,
+   "lencana": "BARU",
+   "kategori": [
+    "sweet"
+   ]
+  },
+  {
    "kode": "XD4175",
    "nama": "Space Age",
    "brand": "Armaf for women and men",
