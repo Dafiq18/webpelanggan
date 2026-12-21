@@ -65,7 +65,7 @@ textarea.out{width:100%;height:200px;font:12px ui-monospace,monospace}
 </div>
 <div class="wrap">
   <div class="stats" id="stats"></div>
-  <div class="note">Perubahan disimpan sementara di perangkat ini. Baru tampil di toko setelah kamu tekan <b>Terbitkan</b>.</div>
+  <div class="note" id="hariBox">⏳ <b>Masa tampil lencana</b> di bagian beranda &nbsp; BARU <input id="hBaru" type="number" min="0" max="365" style="width:64px"> hari &nbsp; TERLARIS <input id="hLaris" type="number" min="0" max="365" style="width:64px"> hari &nbsp; <small>(0 = tanpa batas)</small></div>   <div class="note">Perubahan disimpan sementara di perangkat ini. Baru tampil di toko setelah kamu tekan <b>Terbitkan</b>.</div>
   <div class="bar">
     <input id="cari" placeholder="🔍 Cari nama, merek, atau kode…">
     <select id="urut"><option value="kode">Urut kode</option><option value="nama">Urut nama</option><option value="murah">Termurah</option><option value="mahal">Termahal</option></select>
@@ -201,7 +201,7 @@ textarea.out{width:100%;height:200px;font:12px ui-monospace,monospace}
     var e=salin(n); e.baru=true; e.dihapus=false; e.diubah=false; e.habis=!!n.habis; e.lencana=n.lencana||""; e.kategori=Array.isArray(n.kategori)?n.kategori.slice():[]; return e;
   }
   function semuaKode(){ return draft.baru.map(function(p){return p.kode;}).concat(dasar.map(function(p){return p.kode;})); }
-  function simpanDraft(){ lsSet("aromaProdukDraft",draft); }
+  function simpanDraft(){ lsSet("aromaProdukDraft",draft); }   function hariIni(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }   function angkaHari(v,d){ v=parseInt(v,10); return (isFinite(v)&&v>=0)?Math.min(v,365):d; }   function isiHari(){ var h=draft.hari||{BARU:30,TERLARIS:0}; $("hBaru").value=angkaHari(h.BARU,30); $("hLaris").value=angkaHari(h.TERLARIS,0); }   function bacaHari(){ draft.hari={BARU:angkaHari($("hBaru").value,30),TERLARIS:angkaHari($("hLaris").value,0)}; simpanDraft(); }   $("hBaru").oninput=bacaHari; $("hLaris").oninput=bacaHari;
   function jumlahPerubahan(){ return Object.keys(draft.ubah).length+draft.hapus.length+draft.baru.length; }
   function minHarga(e){ var m=0; JENIS.forEach(function(j){e.harga[j].forEach(function(v){ if(v>0&&(!m||v<m)) m=v; });}); return m; }
 
@@ -262,13 +262,13 @@ textarea.out{width:100%;height:200px;font:12px ui-monospace,monospace}
     if(!nama){toast("Nama tidak boleh kosong.");return;}
     var b=petaDasar[kode];
     if(!b){
-      draft.baru.forEach(function(p){ if(p.kode===kode){ p.nama=nama;p.brand=brand;p.gambar=gbr;p.harga=h;p.habis=$("eHabis").checked;p.lencana=$("eLencana").value;p.kategori=bacaKat("eKat"); } });
+      draft.baru.forEach(function(p){ if(p.kode===kode){ p.nama=nama;p.brand=brand;p.gambar=gbr;p.harga=h;p.habis=$("eHabis").checked;var LB=$("eLencana").value;p.lencanaTgl=(LB&&p.lencana===LB&&p.lencanaTgl)?p.lencanaTgl:(LB?hariIni():"");if(!p.lencanaTgl)delete p.lencanaTgl;p.lencana=LB;p.kategori=bacaKat("eKat"); } });
     }else{
       var u={}, beda=false;
       JENIS.forEach(function(j){ for(var i=0;i<3;i++) if(h[j][i]!==b.harga[j][i]) beda=true; });
       if(beda) u.harga=h;
       if(nama!==b.nama) u.nama=nama; if(brand!==b.brand) u.brand=brand; if(gbr!==b.gambar) u.gambar=gbr;
-      if($("eHabis").checked) u.habis=true; if($("eLencana").value) u.lencana=$("eLencana").value;
+      if($("eHabis").checked) u.habis=true; var LB2=$("eLencana").value; if(LB2){ var lm=draft.ubah[kode]||{}; u.lencana=LB2; u.lencanaTgl=(lm.lencana===LB2&&lm.lencanaTgl)?lm.lencanaTgl:hariIni(); }
       var kt=bacaKat("eKat"); if(kt.length) u.kategori=kt;
       if(Object.keys(u).length) draft.ubah[kode]=u; else delete draft.ubah[kode];
     }
@@ -298,7 +298,7 @@ textarea.out{width:100%;height:200px;font:12px ui-monospace,monospace}
     if(semuaKode().indexOf(kode)>=0){toast("Kode "+kode+" sudah dipakai.");return;}
     var h=bacaHarga("n"), ada=false; JENIS.forEach(function(j){h[j].forEach(function(v){if(v>0)ada=true;});});
     if(!ada){toast("Isi minimal satu harga.");return;}
-    draft.baru.unshift({kode:kode,nama:nama,brand:$("nBrand").value.trim(),gender:$("nGender").value,aroma:$("nAroma").value.trim(),deskripsi:$("nDesk").value.trim(),gambar:$("nGambar").value.trim(),harga:h,habis:false,lencana:"BARU",kategori:bacaKat("nKat")});
+    draft.baru.unshift({kode:kode,nama:nama,brand:$("nBrand").value.trim(),gender:$("nGender").value,aroma:$("nAroma").value.trim(),deskripsi:$("nDesk").value.trim(),gambar:$("nGambar").value.trim(),harga:h,habis:false,lencana:"BARU",lencanaTgl:hariIni(),kategori:bacaKat("nKat")});
     simpanDraft(); tutup(); filter="semua"; tampil(); toast("Produk baru ditambahkan ✔");
   };
 
@@ -363,7 +363,7 @@ textarea.out{width:100%;height:200px;font:12px ui-monospace,monospace}
 
   /* --- terbitkan --- */
   function hasilJson(){
-    var o={ubah:draft.ubah,hapus:draft.hapus,baru:draft.baru};
+    var o={ubah:draft.ubah,hapus:draft.hapus,baru:draft.baru,lencanaHari:draft.hari||{BARU:30,TERLARIS:0}};
     return JSON.stringify(o,null,1);
   }
   $("bTerbit").onclick=function(){ $("tOut").value=hasilJson(); $("tHasil").textContent=""; buka("mTerbit"); };
@@ -389,7 +389,9 @@ textarea.out{width:100%;height:200px;font:12px ui-monospace,monospace}
     publikJson=a[1]||{ubah:{},hapus:[],baru:[]};
     var dr=ls("aromaProdukDraft",null);
     draft=dr&&dr.ubah?dr:{ubah:publikJson.ubah||{},hapus:publikJson.hapus||[],baru:publikJson.baru||[]};
-    if(!draft.hapus) draft.hapus=[]; if(!draft.baru) draft.baru=[];
+    if(!draft.hapus) draft.hapus=[]; if(!draft.baru) draft.baru=[];     
+    if(!draft.hari) draft.hari=publikJson.lencanaHari||{BARU:30,TERLARIS:0};     
+    isiHari();
     tampil();
   }).catch(function(){ $("list").innerHTML='<div class="note">Gagal memuat daftar produk. Buka halaman ini lewat alamat website kamu (bukan file di komputer).</div>'; });
 })();
