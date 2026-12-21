@@ -83,6 +83,38 @@
  "hapus": [],
  "baru": [
   {
+   "kode": "XD3512",
+   "nama": "Acqua di Giò Profondo",
+   "brand": "Giorgio Armani for men",
+   "gender": "Pria",
+   "aroma": "Sea Notes,Aquozone,Bergamot,Green Mandarin",
+   "deskripsi": "Acqua di Giò Profondo karya Giorgio Armani adalah wewangian Aromatic Fougere untuk pria. Acqua di Giò Profondo diluncurkan pada tahun 2020. Perancang wewangian ini adalah Alberto Morillas. Nada atas terdiri dari Aroma Laut, Aquozone, Bergamot, dan Mandarin Hijau; nada tengah terdiri dari Rosemary, Lavender, Cypress, dan Mastic atau Lentisque; nada dasar terdiri dari Aroma Mineral, Musk, Patchouli, dan Amber.",
+   "gambar": "https://images.weserv.nl/?url=https%3A%2F%2Ffimgs.net%2Fmdimg%2Fperfume-thumbs%2Fdark-375x500.59532.avif&w=520&h=700&fit=contain&output=webp",
+   "harga": {
+    "EDP": [
+     38000,
+     58000,
+     108000
+    ],
+    "LE PARFUM": [
+     44000,
+     68000,
+     128000
+    ],
+    "EXTRAIT": [
+     52000,
+     78000,
+     148000
+    ]
+   },
+   "habis": false,
+   "lencana": "BARU",
+   "lencanaTgl": "2026-12-21",
+   "kategori": [
+    "fresh"
+   ]
+  },
+  {
    "kode": "XD3591",
    "nama": "Burberry Her Elixir de Parfum",
    "brand": "Burberry for women",
