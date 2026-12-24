@@ -10263,7 +10263,7 @@ html,body{overscroll-behavior-x:none}
 
     /* ---- geser untuk menutup ---- */
     var g=null;
-    function bisaGulir(el,batas){ while(el&&el!==batas){ if(el.scrollTop>0&&el.scrollHeight>el.clientHeight) return true; el=el.parentElement; } return false; }
+    function bisaGulir(el,batas){ while(el){ if(el.scrollTop>0&&el.scrollHeight>el.clientHeight) return true; if(el===batas) break; el=el.parentElement; } return false; }
     document.addEventListener("touchstart",function(e){
       g=null; if(e.touches.length!==1) return;
       var ov=teratas(); if(!ov) return;
